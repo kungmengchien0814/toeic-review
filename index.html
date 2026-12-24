@@ -16,7 +16,7 @@
 <meta property="og:title" content="多益考前複習">
 <meta property="og:description" content="Part 2 應答、Part 5–7 閱讀、高頻單字卡和錯題本，每題附中文解析，手機就能練。自編練習題，非官方試題。">
 <meta property="og:url" content="https://kungmengchien.uk/toeic-review/">
-<meta property="og:image" content="https://kungmengchien.uk/toeic-review/og.png?v=20261123b">
+<meta property="og:image" content="https://kungmengchien.uk/toeic-review/og.png?v=20261224a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -1205,7 +1205,7 @@ const P7 = [
    qs:[
      {q:"What is indicated about the workshops?",o:["They require a fee.","They take place online.","Participants must register in advance.","They are only for library staff."],a:2,ex:"公告寫 Registration is required，也就是要事先報名。All workshops are free 排除了 (A)。"},
      {q:"What are participants in the spreadsheet workshop encouraged to do?",o:["Arrive early","Bring a laptop","Buy a textbook","Print their résumé"],a:1,ex:"Introduction to Spreadsheets 那一項寫 Participants should bring a laptop if possible。"},
-     {q:"How many workshops may a cardholder register for?",o:["One","Two","Three","As many as they like"],a:1,ex:"最後一段寫 Library cardholders may register for up to two workshops。"}
+     {q:"How many workshops may a cardholder register for?",keep:true,o:["One","Two","Three","As many as they like"],a:1,ex:"最後一段寫 Library cardholders may register for up to two workshops。"}
    ]},
   {id:"p7-3",title:"E-mail · 安排會議",
    head:"From: Sandra Lim<br>To: Hiroshi Tanaka<br>Date: November 18<br>Subject: Meeting next week",
@@ -1588,11 +1588,20 @@ function build(mode){
   return [];
 }
 
+/* Every round shows the options in a new order, because the bank's own key is lopsided (D is never right).
+   Explanations name options as (A), so those letters move along. keep:true holds options that read in order, like One / Two / Three. */
+function mixOptions(it){
+  if (it.keep) return it;
+  const ord = shuffle(it.o.map((_, i) => i));
+  return {...it, o: ord.map(i => it.o[i]), a: ord.indexOf(it.a),
+    ex: it.ex.replace(/\(([A-D])\)/g, (m, c) => `(${L[ord.indexOf(L.indexOf(c))]})`)};
+}
+
 function startQuiz(mode, items){
   items = items || build(mode);
   if (!items.length) return;
   stopTimer(); stopSpeech();
-  quiz = {mode, items, idx:0, answers:{}, showScript:!tts.ok, deadline:0, t0:0};
+  quiz = {mode, items: items.map(mixOptions), idx:0, answers:{}, showScript:!tts.ok, deadline:0, t0:0};
   view = "quiz";
   renderQuiz(false);
   window.scrollTo(0,0);
