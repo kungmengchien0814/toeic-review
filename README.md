@@ -66,8 +66,10 @@
 
 ## 本機預覽
 
+在這個 repo 的資料夾裡執行：
+
 ```powershell
-python -m http.server 8920 --bind 127.0.0.1 --directory D:/Claude/Claude-work/toeic-review
+python -m http.server 8920 --bind 127.0.0.1
 ```
 
 然後打開 <http://127.0.0.1:8920/>。
