@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>多益考前複習</title>
 <script>/* Apply the saved theme and language before the first paint */try{var s=JSON.parse(localStorage.getItem("toeic-review-v1"))||{};if(s.theme==="light"||s.theme==="dark")document.documentElement.setAttribute("data-theme",s.theme);if(s.lang==="en"){document.documentElement.lang="en";document.title="TOEIC Review";}}catch(e){}</script>
-<meta name="description" content="多益 TOEIC L&R 考前練習：Part 2 應答、Part 5–7 閱讀、高頻單字卡和錯題本，每題附中文解析。自編練習題，非 ETS 官方試題。">
+<meta name="description" content="多益 TOEIC L&R 考前練習：Part 2–4 聽力、Part 5–7 閱讀、高頻單字卡和錯題本，每題附中文解析。自編練習題，非 ETS 官方試題。">
 <meta name="theme-color" content="#f2f3f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131518" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,9 +14,9 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:title" content="多益考前複習">
-<meta property="og:description" content="Part 2 應答、Part 5–7 閱讀、高頻單字卡和錯題本，每題附中文解析，手機就能練。自編練習題，非官方試題。">
+<meta property="og:description" content="Part 2–4 聽力、Part 5–7 閱讀、高頻單字卡和錯題本，每題附中文解析，手機就能練。自編練習題，非官方試題。">
 <meta property="og:url" content="https://kungmengchien.uk/toeic-review/">
-<meta property="og:image" content="https://kungmengchien.uk/toeic-review/og.png?v=20261224b">
+<meta property="og:image" content="https://kungmengchien.uk/toeic-review/og.png?v=20261225">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -204,7 +204,8 @@ button.field .val.word{color:var(--print)}
 .timer i{display:block;height:100%;width:100%;background:var(--print);transition:width .25s linear}
 .timer i.low{background:var(--bad)}
 .qcard{padding:1.125rem 1rem 1.25rem}
-.passage{border-radius:0.375rem;margin-bottom:1.25rem;background:var(--paper)}
+.pcol{display:grid;gap:0.625rem;margin-bottom:1.25rem}
+.passage{border-radius:0.375rem;background:var(--paper)}
 .passage summary{font-family:var(--f-form);font-weight:600;letter-spacing:.05em;color:var(--print);padding:0.5rem 0.75rem;cursor:pointer;font-size:0.9375rem}
 .ptext{padding:2px 0.875rem 0.875rem;font-family:var(--f-en);font-size:1rem;line-height:1.7}
 .ptext p{margin:0 0 0.625rem}
@@ -222,6 +223,12 @@ button.field .val.word{color:var(--print)}
 .who span{font-weight:500;font-family:var(--f-num);margin-left:0.375rem}
 .notice h4{font-size:1.125rem;margin:0.375rem 0 0.5rem;line-height:1.35;text-align:center}
 .notice ul{margin:0 0 0.625rem;padding-left:1.25rem;display:flex;flex-direction:column;gap:0.375rem}
+.tblw{overflow-x:auto;margin:0 0 0.75rem}
+.tbl{width:100%;border-collapse:collapse;font-size:0.9375rem;line-height:1.45}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:0.4375rem 0.625rem 0.4375rem 0;text-align:left;vertical-align:top}
+.tbl th{font:600 0.8125rem/1.4 var(--f-ui);color:var(--muted)}
+.tbl th:last-child,.tbl td:last-child{padding-right:0}
+.tbl .n{text-align:right;font-variant-numeric:tabular-nums}
 .qnum{font-family:var(--f-num);font-size:0.8125rem;color:var(--muted);margin-bottom:0.375rem;display:flex;gap:0.625rem;align-items:center}
 .qnum .ptag{color:var(--print)}
 .prompt{font-family:var(--f-en);font-size:1.25rem;line-height:1.6;margin:0 0 1.25rem;text-wrap:pretty}
@@ -236,7 +243,7 @@ button.field .val.word{color:var(--print)}
 .transcript{font-family:var(--f-en);background:var(--paper);border-radius:0.375rem;padding:0.625rem 0.75rem;margin:0 0 0.875rem;font-size:1rem}
 .opts{display:flex;flex-direction:column;gap:0.625rem}
 .opt{display:grid;grid-template-columns:2rem 1fr auto;align-items:center;gap:0.75rem;width:100%;text-align:left;background:var(--sheet);border:1px solid var(--line);border-radius:0.5rem;padding:0.6875rem 0.875rem;cursor:pointer;font-family:var(--f-en);font-size:1.0625rem;line-height:1.4;min-height:3.5rem}
-button.opt:hover{border-color:var(--print);background:var(--print-soft)}
+@media (hover:hover){button.opt:hover{border-color:var(--print);background:var(--print-soft)}}
 div.opt{cursor:default}
 .opt .hid{font-family:var(--f-ui);font-size:0.9375rem;color:var(--muted)}
 .bub{width:1.875rem;height:1.875rem;border-radius:50%;border:1.5px solid var(--print);display:grid;place-items:center;font:600 0.875rem/1 var(--f-num);color:var(--print)}
@@ -259,6 +266,42 @@ div.opt{cursor:default}
 .btn{appearance:none;border:1px solid var(--ink);border-radius:999px;padding:0.75rem 1.375rem;font-weight:600;font-size:1rem;cursor:pointer;background:var(--ink);color:var(--sheet)}
 .btn.alt{background:var(--sheet);color:var(--ink);border-color:var(--line)}
 .btn.alt:hover{border-color:var(--print)}
+
+/* Parts 3 and 4: one conversation, its questions on one page, then the script */
+.qcard.set{display:flex;flex-direction:column;gap:1.5rem}
+.qcard.set .lcol{display:contents}
+.lis{order:1;position:relative;overflow:hidden;background:var(--paper);border-radius:0.375rem;padding:1rem}
+.lis .dir{margin:0;font-family:var(--f-en);font-size:1.0625rem;line-height:1.5}
+.lis .how{margin:0.25rem 0 0;font-size:0.9375rem;line-height:1.55;color:var(--muted)}
+.lis .audio{margin:0.75rem 0 0}
+.lis .play.on{opacity:1}
+.lis .heard{position:absolute;left:0;top:0;height:0.25rem;background:var(--print);transition:width .3s linear}
+.gfx{margin-top:0.875rem;padding:0.75rem 0.875rem 0.25rem;background:var(--sheet);border:1px solid var(--line);border-radius:0.375rem;font-family:var(--f-en)}
+.gfx > b{display:block;margin-bottom:0.25rem}
+.gfx .tbl tr:last-child td{border-bottom:0}
+.set .qbody{order:2;display:flex;flex-direction:column;gap:2rem;min-width:0}
+.sq{scroll-margin-top:1rem}
+.set .prompt{font-size:1.1875rem;line-height:1.5;margin-bottom:0.875rem}
+.set .explain{margin-top:0.875rem}
+.set button.opt.picked{border-color:var(--lead);box-shadow:inset 0 0 0 1px var(--lead)}
+.script{order:1;min-width:0;border-top:1px solid var(--line);padding-top:1.25rem}
+.done .script{order:3}
+.script h2{margin:0;font-size:1.0625rem;line-height:1.4}
+.script .note{margin:0.125rem 0 0}
+.sl{display:flex;align-items:flex-start;gap:0.75rem;padding:0.875rem 0}
+.sl + .sl{border-top:1px solid var(--line)}
+.sl-who{flex:none;min-width:1.75rem;font:600 0.8125rem/1.75rem var(--f-ui);color:var(--print)}
+.sl-txt{flex:1;min-width:0}
+.sl-txt p{margin:0}
+.sl-en{font-family:var(--f-en);font-size:1.0625rem;line-height:1.65}
+.sl-zh{margin-top:0.25rem!important;font-size:0.9375rem;line-height:1.6;color:var(--muted)}
+.sl-say{flex:none;width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--line);background:var(--sheet);display:grid;place-items:center;cursor:pointer}
+.sl-say:hover{border-color:var(--print)}
+.sl-say svg{width:1.125rem;height:1.125rem;fill:var(--print)}
+.ev{background:var(--good-soft);color:inherit;border-radius:2px;padding:0.0625rem 0.1875rem;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ev::before{content:attr(data-n);display:inline-block;min-width:1.125rem;margin-right:0.3125rem;padding:0 0.25rem;border-radius:0.5625rem;background:var(--good);color:var(--sheet);font:600 0.6875rem/1.125rem var(--f-num);text-align:center;vertical-align:0.125rem}
+.navplay{display:none;align-items:center;justify-content:center;gap:0.5rem}
+.navplay svg{width:1rem;height:1rem;fill:currentColor}
 
 /* Results */
 .score{background:var(--hero);color:var(--hero-ink);padding:1.375rem 1.25rem;display:flex;align-items:center;gap:0.75rem 1.5rem;flex-wrap:wrap}
@@ -356,6 +399,8 @@ div.opt{cursor:default}
   .wrap[data-view^="quiz"] .qnav{position:sticky;bottom:0;z-index:5;background:var(--paper);padding:0.625rem 0 calc(0.625rem + env(safe-area-inset-bottom))}
   .qnav .btn{flex:1 1 auto}
   .timed{flex:1 1 100%;justify-content:space-between}
+  .navplay{display:inline-flex}
+  .navplay,.navplay + .btn{padding-inline:1rem}
 }
 
 /* Tablet: numbers beside the row, three tiles across, strategy and checklist side by side */
@@ -403,7 +448,9 @@ div.opt{cursor:default}
   .b10 i{width:1rem;height:1rem}
   .wrap[data-view="quiz-p"]{max-width:73.75rem}
   .qcard.has-p{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem;align-items:start;overflow:visible;padding:1.5rem}
-  .qcard.has-p .passage{position:sticky;top:1.25rem;max-height:calc(100vh - 2.5rem);overflow:auto;margin:0}
+  .qcard.has-p .pcol{position:sticky;top:1.25rem;max-height:calc(100vh - 2.5rem);overflow:auto;margin:0}
+  .qcard.set .lcol{display:grid;gap:1.25rem;align-content:start}
+  .qcard.set:not(.scripted) .lcol{position:sticky;top:1.25rem}
   .qcard.has-p .ptext{font-size:1.0625rem}
 }
 
@@ -445,19 +492,33 @@ const DICT = {
 "a.m.":["abbr.","上午","放在時間後面：10:12 A.M.。","A.M."],
 "about":["prep./adv.","關於；大約","about two hours ago 大約兩小時前。表示數量時和 approximately 同義。"],
 "above":["prep.","在…上方；高於","表示位置或高於某數值，不用來表示時間長度。"],
+"accept":["v.","接受",""],
+"according":["adv.","根據","常用 according to：根據…。"],
 "account":["n.","帳戶；客戶","open an account 開戶；也可以指往來的客戶。"],
 "accounting":["n.","會計","accounting department 會計部。"],
+"across":["prep./adv.","橫越；在對面","across the street from… 在…的對街。"],
 "add":["v.","增加、加上","add a second session 加開第二場。"],
+"addition":["n.","增加","in addition 此外。"],
 "additional":["adj.","額外的、追加的","Part 7 常把 two more 換句話說成 additional。"],
 "adjustable":["adj.","可調整的","adjustable armrests 可調式扶手。"],
 "admission":["n.","入場；入場費；准許加入","admission fee 入場費。"],
 "advance":["n./v.","前進；預先","常見 in advance（事先）。"],
+"advantage":["n.","優點、好處",""],
+"advertise":["v.","登廣告、宣傳",""],
+"advertising":["n.","廣告（業）","動詞是 advertise。"],
 "advise":["v.","建議；通知","Please be advised that… 是公告開頭用語：特此通知。"],
+"afraid":["adj.","害怕的；恐怕","I'm afraid… 是告訴對方壞消息的客氣說法。"],
+"after":["prep./conj.","在…之後",""],
 "afternoon":["n.","下午",""],
 "again":["adv.","再一次",""],
+"agency":["n.","代辦公司、機構","travel agency 旅行社。"],
 "agenda":["n.","議程","會議要討論的項目清單；on the agenda 列在議程上。"],
-"agreement":["n.","協議、合約","service agreement 服務合約；reach an agreement 達成協議。"],
 "ago":["adv.","…以前","接在一段時間後面：two hours ago 兩小時前。"],
+"agree":["v.","同意",""],
+"agreement":["n.","協議、合約","service agreement 服務合約；reach an agreement 達成協議。"],
+"ahead":["adv.","提前；在前面","two weeks ahead 提前兩週。"],
+"air":["n.","空氣","air pollution 空氣污染。"],
+"airline":["n.","航空公司",""],
 "airport":["n.","機場",""],
 "all":["det./pron.","全部的、所有",""],
 "allow":["v.","允許；讓…能夠","allow + 人 + to V：讓某人能夠做某事。"],
@@ -468,108 +529,180 @@ const DICT = {
 "alternatively":["adv.","或者、另一個選擇是","提出替代方案時放在句首。"],
 "although":["conj.","雖然、儘管","連接詞，後面接完整子句；接名詞要改用 despite。"],
 "among":["prep.","在…之中","用在三者以上；兩者之間用 between。"],
+"amount":["n.","金額；數量","訂單上的 Amount 是金額。"],
 "an":["art.","一（個）","不定冠詞，接母音開頭的單數名詞：an hour、an e-mail。"],
 "analyst":["n.","分析師","financial analyst 財務分析師。"],
 "and":["conj.","和、而且",""],
+"animal":["n.","動物",""],
 "announce":["v.","宣布、公布","be announced 被公布。"],
+"announcement":["n.","公告、廣播",""],
 "annual":["adj.","每年的、年度的","annual revenue 年營收。"],
+"another":["det./pron.","另一個","後面接單數名詞。"],
 "answer":["v./n.","回答；接（電話）","answer the phone 接電話。"],
 "any":["det.","任何","at any time 隨時。"],
 "anymore":["adv.","不再","用在否定句：not anymore 現在不…了。"],
+"anything":["pron.","任何東西",""],
+"apartment":["n.","公寓",""],
 "apologize":["v.","道歉","apologize for any inconvenience 造成不便，敬請見諒。"],
+"app":["n.","手機應用程式",""],
 "appliance":["n.","家電用品","kitchen appliances 廚房家電。"],
 "applicant":["n.","應徵者、申請人","apply（申請）的人。"],
 "application":["n.","申請（書）；應用程式","the deadline for applications 申請截止日。"],
 "apply":["v.","申請；應用","apply for a job 應徵工作。"],
+"appointment":["n.","預約","看醫生、剪頭髮的預約都用這個字。"],
 "appreciate":["v.","感謝；重視","We appreciate your cooperation. 感謝您的配合。"],
+"approval":["n.","核准、同意","動詞是 approve。"],
 "approve":["v.","核准、通過","approve the budget 通過預算。"],
 "approximate":["adj.","大約的","approximate cost 大約的費用。"],
 "approximately":["adv.","大約","修飾數字，和 about 同義：approximately 20 percent 大約兩成。"],
 "approximation":["n.","近似值、估計",""],
 "april":["n.","四月","","April"],
+"area":["n.","區域、地區","local area 當地。"],
 "armrest":["n.","扶手","椅子放手臂的地方。"],
 "around":["prep./adv.","在…周圍；大約","around the clock 全天候。"],
 "arrange":["v.","安排","arrange a meeting 安排會議。"],
 "arrive":["v.","抵達","arrive at / in + 地點。"],
+"art":["n.","藝術",""],
+"article":["n.","文章、報導",""],
 "as":["conj./prep.","如同；當作","as scheduled 按照預定；as soon as possible 盡快。"],
 "ask":["v.","問；要求","ask + 人 + to V：請某人做某事。"],
 "assistance":["n.","協助","further assistance 進一步的協助。"],
 "assistant":["n.","助理",""],
+"association":["n.","協會",""],
 "at":["prep.","在（時刻、地點）","時刻用 at（at 3:00），日期用 on，月份年份用 in。"],
 "attach":["v.","附上","the attached document 附件文件；attached to this e-mail 附在這封信裡。"],
 "attend":["v.","出席、參加","及物動詞，直接接活動：attend a meeting（不加 to）。"],
 "attendance":["n.","出席；出席人數","Attendance is mandatory. 一定要出席。"],
 "attendant":["n.","服務人員、管理員","parking attendant 停車場管理員。和 attendee（出席者）不同。"],
 "attendee":["n.","出席者","attend 的人；-ee 結尾常指「接受動作的人」。"],
+"attention":["n.","注意","廣播開頭的 Attention 是「請注意」。"],
+"august":["n.","八月","","August"],
+"automatically":["adv.","自動地",""],
 "available":["adj.","有空的；可取得的","人有空、東西有貨都用 available。"],
+"away":["adv.","離開、在遠處","right away 馬上。"],
 "back":["adv.","回來","be back 回來。"],
 "bad":["adj.","壞的、糟的","bad weather 天候不佳。"],
 "badge":["n.","名牌、識別證","name badge 名牌。"],
+"bag":["n./v.","袋子、行李；裝袋","bag items 幫忙把商品裝袋。"],
+"baked":["adj.","烘焙的","baked goods 麵包糕點類。"],
+"bakery":["n.","麵包店",""],
 "balance":["n.","餘額；平衡","outstanding balance 未付餘額。"],
+"balcony":["n.","陽台",""],
 "bank":["n.","銀行",""],
+"based":["adj.","總部在…的、位在…的","based in Westbrook 設在 Westbrook 的。"],
 "basic":["adj./n.","基本的；基礎","basics（複數）指入門知識：Resume Writing Basics 履歷寫作入門。"],
 "be":["v.","是；在","be 動詞，也用來構成被動（be + 過去分詞）和進行式。"],
 "because":["conj.","因為","because 接子句；because of 接名詞。"],
+"become":["v.","變成、成為",""],
+"bedroom":["n.","臥室、房間",""],
 "before":["prep./conj.","在…之前","後面可以接名詞、V-ing 或子句。"],
+"begin":["v.","開始","和 start 同義。"],
 "beginner":["n.","初學者","for beginners 給初學者。"],
 "behalf":["n.","代表","只用在 on behalf of（代表…）。"],
+"behind":["prep.","在…後面；落後","behind schedule 進度落後。"],
+"belong":["v.","屬於；應該在（某處）",""],
 "best":["adj.","最好的","Best regards 敬上（信件結尾）。"],
+"better":["adj./adv.","更好的；更好地","good 和 well 的比較級。"],
+"beverage":["n.","飲料","和 drink 同義，比較正式。"],
 "big":["adj.","大的",""],
+"bill":["n.","帳單",""],
 "block":["n.","街區","two blocks from here 離這裡兩條街。"],
+"blue":["adj.","藍色的",""],
 "board":["n.","董事會；板子","the board（of directors）董事會。"],
+"boarding":["n.","登機","boarding pass 登機證。"],
 "book":["v./n.","預訂；書","book a hotel 訂飯店。Part 2 常用 book 一字多義設陷阱。"],
 "both":["det.","兩者都","both parties 雙方。"],
+"bottle":["n.","瓶子",""],
 "box":["n.","箱子",""],
 "branch":["n.","分公司、分行","branch office 分公司。"],
+"break":["n./v.","休息；弄壞","take a break 休息一下。"],
 "breakfast":["n.","早餐","complimentary breakfast 免費早餐。"],
 "bring":["v.","帶來","bring a laptop 帶筆電來。"],
 "brochure":["n.","宣傳手冊","介紹產品或活動的小冊子。"],
+"broken":["adj.","壞掉的、斷掉的",""],
+"brother":["n.","兄弟",""],
 "budget":["n.","預算","approve the budget 通過預算。"],
 "build":["v.","建造","過去式、過去分詞是 built。"],
 "building":["n.","建築物、大樓",""],
+"bus":["n.","公車、巴士",""],
 "business":["n.","商業；公司","business trip 出差。"],
+"busy":["adj.","忙碌的",""],
 "but":["conj.","但是",""],
 "buy":["v.","買",""],
 "by":["prep.","在…之前（期限）；被；藉由","by Friday 最晚週五；by plane 搭飛機；被動句的動作者也用 by。"],
 "cafeteria":["n.","員工餐廳、自助餐廳",""],
 "call":["v./n.","打電話；稱呼","call + 人 / 號碼：打電話給…。"],
 "can":["aux.","可以、能夠",""],
+"can't":["","cannot 的縮寫",""],
 "cancel":["v.","取消","cancel a subscription 取消訂閱。"],
 "candidate":["n.","應徵者、候選人","求職時的應徵者。"],
+"cannot":["aux.","不能、無法",""],
+"cap":["n.","瓶蓋；鴨舌帽",""],
 "card":["n.","卡片",""],
 "cardholder":["n.","持卡人","library cardholders 有借書證的人。"],
+"care":["n.","照顧、關照","Customer Care 是客服部門的另一種說法。"],
 "carefully":["adv.","仔細地",""],
+"carry":["v.","搬、提",""],
+"case":["n.","情況；盒子","just in case 以防萬一。"],
+"cash":["n.","現金",""],
+"catalog":["n.","型錄、目錄",""],
 "center":["n.","中心","convention center 會議中心。"],
 "central":["adj.","中央的",""],
 "ceo":["n.","執行長","Chief Executive Officer 的縮寫。","CEO"],
 "chair":["n.","椅子；主席","ergonomic chair 人體工學椅。"],
+"chance":["n.","機會",""],
 "change":["n./v.","改變、修改","minor changes 小修改。"],
+"character":["n.","特色；個性；角色","the character of the building 建築原有的特色。"],
 "charge":["n./v.","費用；收費；負責","free of charge 免費；in charge of 負責。"],
+"chart":["n.","圖表",""],
+"chat":["v./n.","聊天",""],
 "check":["v./n.","檢查；支票",""],
+"checkout":["n.","結帳；退房","checkout counter 收銀台。"],
+"chef":["n.","主廚、廚師",""],
+"child":["n.","小孩","複數是 children。"],
 "choose":["v.","選擇","過去式 chose，過去分詞 chosen。"],
 "city":["n.","城市",""],
+"class":["n.","課程、班級",""],
+"clean":["v./adj.","清潔；乾淨的",""],
+"clerk":["n.","店員、行員",""],
 "client":["n.","客戶","顧問、設計、律師這類專業服務的客戶多用 client。"],
+"clinic":["n.","診所",""],
 "clock":["n.","時鐘","around the clock 全天候。"],
 "close":["v./adj.","關閉；接近的","be closed 休息、不營業。"],
 "closure":["n.","關閉","parking lot closure 停車場關閉。"],
+"clothes":["n.","衣服","只有複數形。"],
+"club":["n.","社團、俱樂部",""],
 "code":["n.","代碼","discount code 折扣碼。"],
 "coffee":["n.","咖啡",""],
+"cold":["adj.","冷的",""],
 "colleague":["n.","同事","和 coworker 同義。"],
+"collection":["n.","收藏（品）；收集",""],
+"color":["n.","顏色；彩色","color printer 彩色印表機。"],
 "come":["v.","來；附帶","comes with a warranty 附有保固。"],
+"comfort":["n.","舒適",""],
+"comfortable":["adj.","舒適的",""],
 "committee":["n.","委員會","hiring committee 招聘委員會。"],
+"community":["n.","社區",""],
 "commute":["n./v.","通勤","上下班的路程。"],
 "company":["n.","公司",""],
+"competitive":["adj.","有競爭力的","competitive salary 有競爭力的薪水，徵才廣告常見。"],
 "complain":["v.","抱怨、投訴","complain about… 投訴某事。"],
+"complaint":["n.","抱怨、客訴","動詞是 complain。"],
 "complete":["v./adj.","完成；完整的","complete a report 完成報告。"],
 "completely":["adv.","完全地",""],
 "completion":["n.","完成",""],
 "complimentary":["adj.","免費（贈送）的","飯店、活動常用，和 free 同義。注意和 complementary（互補的）拼字很像。"],
 "comply":["v.","遵守","comply with the rules 遵守規定，一定要加 with。"],
 "computer":["n.","電腦",""],
+"concern":["n./v.","擔心；顧慮","express concern 表示擔心。"],
+"concerned":["adj.","擔心的","be concerned about 和 be worried about 同義。"],
 "concert":["n.","音樂會",""],
+"condition":["n.","狀況；條件","in good condition 狀況良好。"],
 "conference":["n.","會議、研討會","conference room 會議室。"],
 "confidential":["adj.","機密的","strictly confidential 極機密。"],
 "confirm":["v.","確認","confirm an order 確認訂單。"],
+"connecting":["adj.","轉機的、銜接的","connecting flight 轉機的班機。"],
+"consider":["v.","考慮","be considered first 優先考慮。"],
 "construct":["v.","建造",""],
 "construction":["n.","建造、施工","under construction 施工中。"],
 "constructive":["adj.","建設性的","constructive feedback 有建設性的意見。"],
@@ -581,272 +714,503 @@ const DICT = {
 "convenient":["adj.","方便的","if that is more convenient 如果那樣比較方便。"],
 "conveniently":["adv.","便利地","conveniently located 地點便利。"],
 "convention":["n.","大會、會議","convention center 會議中心。"],
+"cook":["v./n.","煮、做菜；廚師",""],
+"cookbook":["n.","食譜書",""],
+"cooling":["n.","冷氣、冷卻","heating and cooling 冷暖氣。"],
 "cooperate":["v.","合作、配合",""],
 "cooperation":["n.","合作、配合","Thank you for your cooperation. 感謝您的配合。"],
 "cooperative":["adj.","合作的",""],
 "cooperatively":["adv.","合作地",""],
 "copy":["n./v.","一份、副本；影印","a copy of the agreement 一份合約；copy machine 影印機。"],
-"cost":["n.","成本、費用","energy costs 能源成本。"],
+"correct":["v./adj.","更正；正確的",""],
+"cost":["n./v.","成本、費用；花費","energy costs 能源成本；cost extra 要另外付費。"],
 "could":["aux.","可以（客氣的請求）；可能","Could you…? 比 Can you…? 更客氣。"],
+"council":["n.","議會、委員會","city council 市議會。"],
+"count":["v.","數、計算","count on 依靠、信賴。"],
+"counter":["n.","櫃台",""],
+"coupon":["n.","折價券",""],
+"course":["n.","課程","of course 當然。"],
+"court":["n.","法院；球場","也常放在社區名稱裡，像 Maple Court。"],
+"cover":["v.","負擔（費用）；涵蓋；遮住","cover the cost 負擔費用。"],
+"coworker":["n.","同事","和 colleague 同義。"],
+"craft":["n.","手工藝品",""],
+"cream":["n.","乳霜；鮮奶油","skin cream 護膚霜。"],
+"create":["v.","創造、製作",""],
+"cup":["n.","杯子",""],
+"current":["adj.","目前的、現行的",""],
 "currently":["adv.","目前",""],
 "customer":["n.","顧客","customer service 客服。"],
 "daily":["adj.","每天的","daily commute 每天的通勤。"],
+"damage":["v./n.","損壞","damaged 是「損壞的」。"],
+"dark":["adj.","暗的、深色的",""],
 "date":["n.","日期",""],
 "day":["n.","天",""],
 "deadline":["n.","截止期限","meet the deadline 趕上期限。"],
 "dear":["adj.","親愛的（書信稱呼）","Dear Mr. Tanaka 書信開頭的稱呼。"],
 "december":["n.","十二月","","December"],
+"definitely":["adv.","一定、絕對",""],
+"degree":["n.","學位；度數","a university degree 大學學位。"],
 "delay":["v./n.","延誤","be delayed 被延誤。"],
+"deliver":["v.","遞送、送達",""],
 "delivery":["n.","遞送、配送","delivery services 配送服務。"],
+"dental":["adj.","牙科的","dental clinic 牙醫診所。"],
+"dentist":["n.","牙醫",""],
 "department":["n.","部門",""],
 "design":["n./v.","設計",""],
 "desk":["n.","桌子；櫃台","front desk 櫃台。"],
 "despite":["prep.","儘管","介系詞，後面接名詞或 V-ing；接子句要改用 although。"],
 "detail":["n.","細節","in more detail 更詳細地。"],
+"different":["adj.","不同的",""],
+"dining":["n.","用餐","dining room 用餐區。"],
+"direction":["n.","方向；（複數）路線指示","ask for directions 問路。"],
+"directly":["adv.","直接地",""],
+"director":["n.","主管、總監",""],
 "discount":["n.","折扣",""],
 "discuss":["v.","討論","及物動詞，直接接受詞：discuss the plan（不加 about）。"],
+"dish":["n.","菜餚；盤子",""],
 "do":["v./aux.","做；（助動詞）",""],
+"doctor":["n.","醫生","doctor's note 醫生證明。"],
 "document":["n.","文件",""],
+"dog":["n.","狗",""],
+"don't":["","do not 的縮寫",""],
 "door":["n.","門",""],
+"down":["adv./adj.","向下；故障","機器的 down 是「故障、停擺」。"],
+"download":["v.","下載",""],
+"dr":["abbr.","醫師；博士","Dr. + 姓氏。","Dr."],
+"drink":["n./v.","飲料；喝",""],
+"drive":["v.","開車",""],
+"driver":["n.","司機",""],
 "due":["adj.","到期的；預定的","It's due next month. 下個月到期。due to 由於。"],
 "during":["prep.","在…期間","介系詞，後面接名詞（during the meeting），不接子句。"],
+"duty":["n.","職責、工作內容","徵才廣告的 Duties 列出要做的事。"],
 "e-mail":["n./v.","電子郵件；寄電子郵件",""],
 "each":["det.","每一個","each + 單數名詞。"],
 "earlier":["adv.","稍早",""],
 "early":["adj./adv.","早的；提早","Arrive early 提早到。"],
+"earn":["v.","賺（錢）、得到",""],
+"easy":["adj.","容易的",""],
+"eat":["v.","吃",""],
+"either":["det./pron.","兩者之中任一個","cannot make either session 兩場都無法參加。"],
+"election":["n.","選舉",""],
+"electricity":["n.","電；電費",""],
+"elevator":["n.","電梯",""],
+"eleven":["num.","十一",""],
 "employee":["n.","員工",""],
+"empty":["adj.","空的",""],
 "encourage":["v.","鼓勵","be encouraged to V：被鼓勵（建議）做某事。"],
 "end":["n./v.","結束；末尾","the end of the month 月底。"],
 "energy":["n.","能源",""],
+"english":["n.","英文","","English"],
 "enjoy":["v.","享受、喜歡","enjoy + V-ing。"],
-"enter":["v.","進入","enter the room（不加 into）。"],
+"enter":["v.","進入；輸入","enter the room（不加 into）；enter orders 輸入訂單。"],
 "entrance":["n.","入口",""],
+"equipment":["n.","設備","不可數，不加 s。"],
 "ergonomic":["adj.","符合人體工學的","ergonomic chair 人體工學椅。"],
+"especially":["adv.","尤其、特別",""],
 "estimate":["n./v.","估價；估計","給客戶的報價也叫 estimate。"],
+"even":["adv.","甚至",""],
+"evening":["n.","傍晚、晚上",""],
+"everyone":["pron.","大家、每個人","當單數用。"],
+"everything":["pron.","每件事、所有東西","當單數用。"],
+"exactly":["adv.","正好、完全",""],
+"example":["n.","例子","for example 例如。"],
 "exceed":["v.","超過","exceed expectations 超出預期。"],
+"except":["prep.","除了…以外","把後面那個排除在外。"],
+"exception":["n.","例外",""],
+"exchange":["v./n.","更換；兌換","exchange A for B：把 A 換成 B。"],
+"excuse":["v.","原諒","Excuse me. 不好意思。"],
+"exhibition":["n.","展覽","special exhibition 特展。"],
 "expand":["v.","擴展","expand into… 拓展到某個市場。"],
 "expect":["v.","預期","be expected to V：預計會…。"],
 "expectation":["n.","預期","exceed expectations 超出預期。"],
 "expense":["n.","費用、開銷","travel expenses 差旅費。"],
+"expensive":["adj.","昂貴的",""],
 "experience":["n.","經驗",""],
 "expire":["v.","到期、失效","會員、合約、優惠券到期都用 expire。"],
 "explain":["v.","解釋",""],
 "expo":["n.","博覽會、展覽","exposition 的簡稱。Part 7 常換句話說成 trade show。"],
 "expose":["v.","暴露",""],
+"express":["v.","表達",""],
 "extend":["v.","延長；擴大","extend the deadline 延長期限。"],
 "extension":["n.","延長；分機","電話分機也叫 extension。"],
 "extensive":["adj.","廣泛的、豐富的","extensive experience 豐富的經驗。"],
 "extensively":["adv.","廣泛地",""],
+"extra":["adv./adj.","額外地；額外的","cost extra 要另外付費。"],
 "facility":["n.","設施；場所","Facilities Management 總務（設施管理）部門。"],
 "factory":["n.","工廠",""],
+"fall":["n./v.","秋天；落下","美式英文的秋天，英式用 autumn。"],
+"family":["n.","家人、家庭",""],
+"farm":["n.","農場",""],
+"farmer":["n.","農夫",""],
 "fast":["adj./adv.","快的；快速地",""],
 "feature":["n./v.","特色；以…為特色","This model features… 這款的特色是…。"],
+"february":["n.","二月","","February"],
 "fee":["n.","費用","registration fee 報名費。"],
+"festival":["n.","節慶、慶典",""],
 "few":["det.","很少的","a few 幾個（肯定意味）；few 是幾乎沒有。"],
+"fifteen":["num.","十五",""],
+"fifth":["num.","第五",""],
+"fifty":["num.","五十",""],
 "figure":["n.","數字；人物","sales figures 銷售數字。"],
+"file":["n.","檔案",""],
 "fill":["v.","填滿","fill up 停滿、坐滿。"],
+"filter":["n.","濾網、濾心",""],
+"final":["adj.","最後的",""],
+"fine":["adj.","好的、沒問題的","be fine with… 對…沒意見。"],
 "finish":["v.","完成",""],
 "firm":["n.","公司","law firm 律師事務所。"],
 "first":["adj.","第一的",""],
 "fiscal":["adj.","財政的、會計的","fiscal year 會計年度。"],
+"fitness":["n.","健身",""],
 "five":["num.","五",""],
+"fix":["v.","修理","和 repair 同義。"],
+"flash":["n.","閃光燈",""],
 "flight":["n.","班機",""],
 "floor":["n.","樓層；地板","the 12th floor 12 樓。"],
+"flower":["n.","花",""],
+"folder":["n.","資料夾",""],
+"following":["adj.","以下的、接著的",""],
+"food":["n.","食物",""],
 "for":["prep.","為了；（持續）多久","for + 一段時間（for five years）；since + 時間點。"],
+"forget":["v.","忘記",""],
 "form":["n.","表格","fill out a form 填表。"],
+"forty":["num.","四十","注意拼字，沒有 u。"],
+"forward":["adv.","向前","look forward to 期待。"],
+"four":["num.","四",""],
+"four-hour":["adj.","四小時的","數字和名詞用連字號連成形容詞時，hour 不加 s。"],
 "free":["adj.","免費的；空閒的","free of charge 免費。"],
+"frequently":["adv.","經常","Frequently Asked Questions 常見問題（FAQ）。"],
+"fresh":["adj.","新鮮的",""],
 "friday":["n.","星期五","","Friday"],
+"friendly":["adj.","親切的、友善的","字尾是 ly，但它是形容詞。"],
 "from":["prep.","從",""],
 "front":["n./adj.","前面","front desk 櫃台。"],
+"fruit":["n.","水果",""],
+"frustrating":["adj.","令人沮喪的",""],
 "full":["adj.","全部的、滿的","full refund 全額退款。"],
+"funny":["adj.","有趣的、好笑的",""],
+"furniture":["n.","家具","不可數，一件家具是 a piece of furniture。"],
 "further":["adj.","進一步的","further assistance 進一步的協助。"],
+"future":["n.","未來","in the future 以後。"],
 "garage":["n.","車庫；停車場","public garage 公有停車場（室內或立體）。"],
+"garden":["n.","花園",""],
 "gate":["n.","登機門；大門","gate twelve 12 號登機門。"],
 "get":["v.","拿；得到",""],
+"gift":["n.","禮物","gift shop 禮品店。"],
 "give":["v.","給","過去式 gave。"],
+"glad":["adj.","高興的",""],
 "go":["v.","去；放到（某處）","Where do they go? 要放到哪裡？"],
+"gold":["n./adj.","黃金；金的","Gold member 金卡會員。"],
+"good":["adj.","好的；有效的","good for one year 有效期一年。"],
+"goods":["n.","商品","baked goods 麵包糕點類。"],
+"graphic":["n.","圖表、圖片","Look at the graphic. 是圖表題的固定開頭。"],
+"great":["adj.","很棒的",""],
+"green":["adj.","綠色的",""],
+"grill":["n.","燒烤餐廳；烤架",""],
+"group":["n.","團體、一組人",""],
 "guest":["n.","客人、房客",""],
+"guide":["n./v.","導覽員；指南；帶領","floor guide 樓層介紹；guided tour 有人帶的導覽。"],
+"hand":["n./v.","手；遞","hand out 發放。"],
 "handle":["v.","處理","handle urgent repairs 處理緊急維修。"],
+"handmade":["adj.","手工的",""],
+"happen":["v.","發生",""],
 "happy":["adj.","高興的","be happy to V：很樂意做…。"],
 "harbor":["n.","港口",""],
 "hard":["adj.","困難的","hard to meet 很難達成。"],
 "have":["v.","有；（完成式助動詞）",""],
+"haven't":["","have not 的縮寫",""],
 "he":["pron.","他",""],
+"he'll":["","he will 的縮寫",""],
+"hear":["v.","聽到","過去式 heard。"],
+"heating":["n.","暖氣",""],
 "heavy":["adj.","重的；大量的","heavy rain 大雨。"],
+"hello":["int.","你好、喂",""],
 "help":["v./n.","幫忙",""],
 "her":["pron.","她的；她",""],
 "here":["adv.","這裡",""],
 "hesitate":["v.","猶豫","Please do not hesitate to call us. 有需要請隨時來電。"],
 "hi":["int.","嗨",""],
+"hide":["v.","隱藏",""],
 "high":["adj.","高的","higher 是比較級。"],
 "him":["pron.","他（受格）",""],
 "hire":["v.","雇用","hiring committee 招聘委員會。"],
 "his":["pron.","他的",""],
+"history":["n.","歷史",""],
 "hmm":["int.","嗯（思考時的聲音）",""],
-"hold":["v.","容納；舉行","can hold up to 300 people 最多容納 300 人。"],
+"hold":["v.","容納；舉行；保留","can hold up to 300 people 最多容納 300 人；hold one for me 幫我留一個。"],
 "holiday":["n.","假日","national holiday 國定假日。"],
+"home":["n./adv.","家；回家",""],
+"hope":["v./n.","希望",""],
+"hot":["adj.","熱的",""],
 "hotel":["n.","飯店",""],
 "hour":["n.","小時","at this hour 在這個時段。"],
 "how":["adv.","如何","How often 多久一次；How long 多久。"],
 "however":["adv.","然而","副詞，不能直接連接兩個子句。"],
 "human":["adj.","人的","human resources 人力資源。"],
+"hundred":["num.","百",""],
 "i":["pron.","我","","I"],
 "i'd":["","I would 或 I had 的縮寫","I'd like to… 我想要…。","I'd"],
 "i'll":["","I will 的縮寫","","I'll"],
 "i'm":["","I am 的縮寫","","I'm"],
+"i've":["","I have 的縮寫","","I've"],
 "id":["n.","身分證明、識別證","employee ID card 員工識別證。","ID"],
 "if":["conj.","如果","if possible 可能的話。"],
 "implement":["v.","實施、執行","implement a policy 實施政策。"],
+"imply":["v.","暗示","問的是沒有直接說出來的意思。"],
+"important":["adj.","重要的",""],
 "improve":["v.","改善、提升",""],
 "in":["prep.","在…裡面；在（月份、年份）","月份年份用 in，日期用 on，時刻用 at。"],
+"include":["v.","包含",""],
 "inconvenience":["n.","不便","apologize for any inconvenience 造成不便，敬請見諒。"],
 "increase":["v./n.","增加","increase by 12 percent 增加了 12%。"],
 "indicate":["v.","顯示、指出","Part 7 題型 What is indicated about…? 問「關於…何者正確」。"],
+"indoor":["adj.","室內的","相反是 outdoor。"],
 "information":["n.","資訊","不可數名詞，不加 s。"],
 "initiative":["n.","新計畫、新方案","公司推動的新措施。"],
+"injury":["n.","受傷",""],
+"inspection":["n.","檢查",""],
 "inspiring":["adj.","激勵人心的","inspiring 是讓人受激勵；inspired 是人受到激勵。"],
+"instead":["adv.","改為、代替","instead of 後面接被換掉的那個。"],
+"instructor":["n.","講師、教練",""],
 "interested":["adj.","有興趣的","be interested in…：對…有興趣。"],
+"internet":["n.","網路","","Internet"],
 "interview":["n./v.","面試","job interview 工作面試。"],
 "into":["prep.","進入","expand into Southeast Asia 擴展到東南亞。"],
+"introduce":["v.","介紹；推出",""],
 "introduction":["n.","介紹；入門","Introduction to Spreadsheets 試算表入門。"],
 "inventory":["n.","庫存、存貨清單",""],
+"invite":["v.","邀請",""],
 "invoice":["n.","發票、請款單","向客戶請款的單據。"],
 "isn't":["","is not 的縮寫",""],
-"haven't":["","have not 的縮寫",""],
-"shouldn't":["","should not 的縮寫",""],
 "it":["pron.","它",""],
 "it's":["","it is 或 it has 的縮寫","和所有格 its 常被拿來考。"],
 "item":["n.","品項、項目",""],
 "itinerary":["n.","行程表","旅行或出差的詳細行程。"],
 "its":["det.","它的","所有格，後面接名詞；it's 是 it is 的縮寫。"],
 "itself":["pron.","它自己","反身代名詞。"],
+"january":["n.","一月","","January"],
 "job":["n.","工作",""],
+"join":["v.","加入",""],
+"juice":["n.","果汁",""],
+"july":["n.","七月","","July"],
 "june":["n.","六月","","June"],
 "just":["adv.","剛剛；只是","just ended 剛結束。"],
+"keep":["v.","保持；保留","過去式、過去分詞是 kept。"],
+"key":["n.","鑰匙；關鍵",""],
+"kind":["n.","種類","What kind of… 哪一種…。"],
 "kitchen":["n.","廚房",""],
 "know":["v.","知道","let + 人 + know：告訴某人。"],
 "lab":["n.","實驗室；電腦教室","laboratory 的簡稱；Computer Lab 電腦教室。"],
 "laboratory":["n.","實驗室",""],
 "lamp":["n.","燈","desk lamp 檯燈。"],
+"language":["n.","語言",""],
 "laptop":["n.","筆記型電腦",""],
 "large":["adj.","大的","larger 是比較級。"],
-"last":["adj.","上一個；最後的","last week 上週。"],
+"last":["adj./v.","上一個；最後的；持續","last week 上週；last two hours 持續兩小時。"],
 "late":["adj.","晚的；遲到的","later 稍後；no later than 不晚於、最遲在。"],
 "launch":["n./v.","推出、發表","product launch 產品發表會。"],
+"laundry":["n.","洗衣","laundry room 洗衣間。"],
 "lead":["v.","帶領、領導","lead a project 主導專案。"],
-"leave":["v.","離開","leave the office 離開辦公室。"],
+"leader":["n.","組長、領導者","team leader 組長。"],
+"least":["adv./det.","最少","at least 至少。"],
+"leave":["v.","離開；留下、忘了帶","leave a message 留言；leave it at home 忘在家裡。過去式 left。"],
+"leg":["n.","腿；（桌椅的）腳",""],
 "legal":["adj.","法律的","legal team 法務團隊。"],
+"length":["n.","長度","時間的長度也用 length。"],
+"less":["adv./det.","較少、不到","less than an hour 不到一小時。"],
 "let":["v.","讓","Please let us know 請告訴我們。"],
 "library":["n.","圖書館",""],
+"license":["n.","執照","driver's license 駕照。"],
 "like":["v./prep.","喜歡；像","would like to V：想要（客氣說法）。"],
 "likely":["adj./adv.","可能的；可能","most likely 最有可能。"],
+"limit":["n./v.","上限；限制","be limited to ten people 限十人。"],
 "limited":["adj.","有限的","Space is limited. 名額有限。"],
+"line":["n.","路線；隊伍；線","train line 鐵路路線。"],
 "list":["n.","清單",""],
+"listener":["n.","聽者",""],
+"listing":["n.","刊登的資訊","租屋、賣屋的廣告也叫 listing。"],
+"live":["v.","住",""],
 "lobby":["n.","大廳",""],
+"local":["adj.","當地的、本地的",""],
 "locate":["v.","位於","be located near… 位在…附近。"],
+"location":["n.","地點",""],
 "logistics":["n.","物流","貨物運輸和倉儲的管理。"],
 "logo":["n.","商標、標誌",""],
+"long":["adj./adv.","長的；長時間",""],
+"look":["v.","看","look for 尋找、徵求。"],
+"lose":["v.","遺失；失去","過去式、過去分詞是 lost。"],
+"lost":["adj.","遺失的","lose 的過去分詞。"],
 "lot":["n.","一塊地","parking lot 停車場；a lot 很多。"],
+"love":["v.","很喜歡",""],
 "low":["adj.","低的","lower 是比較級。"],
+"luggage":["n.","行李","不可數，和 baggage 同義。"],
 "lumbar":["adj.","腰部的","lumbar support 腰部支撐。"],
+"lunch":["n.","午餐",""],
 "machine":["n.","機器","copy machine 影印機。"],
 "main":["adj.","主要的","main purpose 主要目的。"],
-"make":["v.","做、製造","be made of wood 木頭做的。"],
+"mainly":["adv.","主要","主旨題常見：mainly about、mainly discussing。"],
+"make":["v.","做、製造；趕上、能出席","be made of wood 木頭做的；can't make the meeting 沒辦法出席會議。"],
+"maker":["n.","製造機；製造商","coffee maker 咖啡機。"],
 "mall":["n.","購物中心","shopping mall 購物中心。"],
+"man":["n.","男生、男士",""],
 "management":["n.","管理；管理階層",""],
 "manager":["n.","經理",""],
 "mandatory":["adj.","強制的、必須的","和 required 同義。"],
+"manual":["n.","使用手冊",""],
 "many":["det.","許多",""],
+"map":["n.","地圖",""],
 "march":["n.","三月","","March"],
+"mark":["v.","標示、做記號",""],
+"marker":["n.","白板筆、麥克筆",""],
+"market":["n.","市場",""],
 "marketing":["n.","行銷",""],
 "material":["n.","材料","a shortage of materials 材料短缺。"],
 "may":["aux.","可以；可能","may register 可以報名。首字大寫的 May 是五月。"],
 "me":["pron.","我（受格）",""],
+"meal":["n.","餐、一頓飯",""],
 "mean":["v.","意思是","What does he mean…? 問說話者的意圖。"],
+"meantime":["n.","這段期間","in the meantime 在這段時間裡。"],
+"meat":["n.","肉",""],
+"mechanical":["adj.","機械的","mechanical problem 機械問題。"],
 "meet":["v.","見面；達到","meet a deadline 趕上期限。"],
 "meeting":["n.","會議",""],
+"member":["n.","會員；成員","team member 組員。"],
 "membership":["n.","會員資格",""],
+"memo":["n.","公司內部公告、備忘錄",""],
+"mention":["v.","提到",""],
 "menu":["n.","菜單",""],
 "merger":["n.","合併","兩家公司合併成一家。"],
 "message":["n.","訊息",""],
+"mind":["v.","介意","I don't mind waiting. 我不介意等。後面接 V-ing。"],
 "minor":["adj.","小的、次要的","minor changes 小修改。"],
 "minute":["n.","分鐘",""],
+"miss":["v.","錯過；想念",""],
+"missing":["adj.","不見的、缺少的",""],
+"mistake":["n.","錯誤","by mistake 不小心弄錯。"],
 "model":["n.","型號；模特兒","a similar model 類似的型號。"],
+"modern":["adj.","現代的",""],
 "monday":["n.","星期一","","Monday"],
+"money":["n.","錢",""],
 "month":["n.","月",""],
 "more":["adv./det.","更多；更","more quickly 更快地。"],
+"morning":["n.","早上",""],
 "most":["adv./det.","最；大多數","most likely 最有可能；most customers 大多數顧客。"],
+"mostly":["adv.","大多",""],
 "move":["v.","搬動；搬家",""],
 "mr":["abbr.","先生","Mr. + 姓氏，男性稱謂。","Mr."],
 "ms":["abbr.","女士","Ms. + 姓氏，不論婚姻狀態都能用，商業場合最常見。","Ms."],
+"much":["adv./det.","很多；非常",""],
+"muddy":["adj.","泥濘的",""],
+"museum":["n.","博物館",""],
 "must":["aux.","必須","must + 原形動詞。"],
 "mutual":["adj.","共同的","a mutual colleague 雙方都認識的同事。"],
 "my":["pron.","我的",""],
+"myself":["pron.","我自己","by myself 自己一個人。"],
 "name":["n.","名字","name badge 名牌。"],
+"narrow":["adj.","窄的","相反是 wide。"],
 "national":["adj.","國家的","national holiday 國定假日。"],
+"nationwide":["adv./adj.","在全國；全國性的",""],
 "near":["prep./adj.","在…附近；近的","nearest 最近的。"],
+"nearby":["adj./adv.","附近的；在附近",""],
 "need":["v./n.","需要",""],
 "negotiate":["v.","協商、談判","negotiate a contract 洽談合約。"],
 "neither":["det./conj.","兩者都不","neither A nor B：A 和 B 都不。"],
+"never":["adv.","從來沒有",""],
 "new":["adj.","新的",""],
+"news":["n.","新聞、消息","不可數，當單數用。"],
 "newspaper":["n.","報紙",""],
 "next":["adj.","下一個","next Thursday 下週四。"],
+"nice":["adj.","好的、不錯的","Nice to meet you. 很高興認識你。"],
 "night":["n.","晚上","three nights 三晚。"],
+"nine":["num.","九",""],
+"ninety":["num.","九十",""],
 "no":["det./adv.","不；沒有",""],
+"nobody":["pron.","沒有人","當單數用。"],
+"noise":["n.","噪音",""],
 "noon":["n.","中午","by noon 中午前。"],
 "nor":["conj.","也不","搭配 neither：neither A nor B。"],
 "north":["n./adj.","北方；北邊的",""],
 "not":["adv.","不",""],
 "note":["v./n.","注意；筆記","Please note that… 請注意…。"],
+"notice":["v./n.","注意到；公告",""],
 "november":["n.","十一月","","November"],
+"now":["adv.","現在",""],
 "number":["n.","數量；號碼","a limited number of… 數量有限的…。"],
 "o'clock":["adv.","…點鐘","at three o'clock 三點整。"],
 "occasion":["n.","場合",""],
+"october":["n.","十月","","October"],
 "of":["prep.","…的",""],
 "off":["adv.","關掉；離開","turn off 關掉。"],
 "offer":["v./n.","提供","offer free shuttle service 提供免費接駁。"],
 "office":["n.","辦公室",""],
 "often":["adv.","常常","How often…? 多久一次？"],
+"oh":["int.","喔、啊",""],
+"ok":["int./adj.","好、可以","","OK"],
+"old":["adj.","舊的；年紀大的",""],
 "on":["prep.","在（日期、星期）；在…上面","日期、星期用 on：on Friday、on Sundays。"],
-"once":["adv.","一次","once a month 一個月一次。"],
+"once":["adv./conj.","一次；一旦…就","once a month 一個月一次；Once it is approved,… 一核准就…。"],
 "one":["num./pron.","一；（指前面提過的）那一個","the one next to… 旁邊的那一個。"],
 "online":["adj./adv.","線上的",""],
 "only":["adv./adj.","只；唯一的",""],
 "open":["v./adj.","打開；營業中","open an account 開戶；Registration opens on… 從…開始報名。"],
+"opening":["n.","開幕；職缺","job opening 職缺。"],
 "operation":["n.","營運；業務","expand its operations 擴展業務。"],
+"opinion":["n.","意見",""],
 "option":["n.","選擇、方案",""],
 "or":["conj.","或","either A or B：A 或 B 其中一個。"],
 "order":["n./v.","訂單；訂購",""],
+"organize":["v.","整理；籌辦",""],
+"organized":["adj.","做事有條理的",""],
 "organizer":["n.","主辦單位",""],
+"original":["adj.","原本的",""],
 "originally":["adv.","原本、最初",""],
 "otherwise":["adv.","否則",""],
 "our":["pron.","我們的",""],
 "out":["adv.","出去；用完","out of 用完；out of stock 缺貨。"],
 "outdoor":["adj.","戶外的",""],
+"outside":["prep./adv.","在…外面","just outside Milltown 就在 Milltown 外圍。"],
 "outstanding":["adj.","傑出的；未付清的","outstanding balance 未付餘額。"],
 "over":["prep.","超過；在…之上",""],
-"own":["adj.","自己的",""],
+"own":["adj./v.","自己的；擁有",""],
+"owner":["n.","擁有者、老闆",""],
 "p.m.":["abbr.","下午","放在時間後面：6:00 P.M.。","P.M."],
+"pack":["v./n.","打包；一包",""],
+"packaging":["n.","包裝",""],
 "paper":["n.","紙",""],
+"paragraph":["n.","段落",""],
 "park":["v.","停車",""],
 "parking":["n.","停車","parking lot 停車場。"],
 "participant":["n.","參加者",""],
 "party":["n.","一方、當事人；派對","both parties 雙方（合約的雙方）。"],
+"pass":["n./v.","通行證；通過","boarding pass 登機證；day pass 單日票。"],
+"passenger":["n.","乘客",""],
+"patience":["n.","耐心","Thank you for your patience. 謝謝您耐心等候。"],
+"patient":["adj.","有耐心的","當名詞是「病人」。"],
 "pay":["v.","付款","過去式 paid。"],
 "payment":["n.","付款",""],
 "people":["n.","人們",""],
+"per":["prep.","每","$5 per month 每月五美元。"],
 "percent":["n.","百分之…","20 percent 百分之二十。"],
+"perfect":["adj.","完美的；太好了",""],
 "period":["n.","期間","the repair period 維修期間。"],
+"person":["n.","人",""],
+"pet":["n.","寵物",""],
 "phone":["n.","電話","answer the phone 接電話。"],
+"photo":["n.","照片",""],
+"pick":["v.","挑選","pick up 拿取、接送。"],
+"picture":["n.","照片、圖片","take a picture 拍照。"],
 "place":["n./v.","地方；放置",""],
 "plan":["n./v.","計畫","plan to V：計劃做…。"],
 "plane":["n.","飛機","by plane 搭飛機。"],
 "please":["adv.","請",""],
+"plus":["n./prep.","加分項目；加上","…is a plus：有…更好，徵才廣告常見。"],
+"point":["n.","重點、論點","Good point. 說得有道理。"],
 "policy":["n.","政策、規定",""],
+"pollution":["n.","污染",""],
 "popular":["adj.","受歡迎的",""],
 "position":["n.","職位；位置","apply for the position 應徵這個職位。"],
 "possible":["adj.","可能的","if possible 可能的話。"],
-"post":["n./v.","郵政；寄出；張貼","post office 郵局。"],
+"post":["n./v.","郵政；張貼、發布","post office 郵局；post a review 發布評論。"],
 "postpone":["v.","延期","postpone until… 延到…。"],
 "predict":["v.","預測",""],
 "prefer":["v.","比較喜歡、偏好","prefer A to B：比起 B 比較喜歡 A。"],
@@ -859,33 +1223,52 @@ const DICT = {
 "print":["v.","印",""],
 "printer":["n.","印表機",""],
 "prior":["adj.","在前的","prior to 在…之前（和 before 同義，比較正式）。"],
+"priority":["n.","優先（權）","be given priority 優先考慮。"],
+"private":["adj.","私人的","private room 包廂。"],
+"probably":["adv.","大概、可能",""],
 "problem":["n.","問題",""],
+"procedure":["n.","程序、作業方式",""],
 "proceed":["v.","繼續進行","proceed as scheduled 照原定計畫進行。"],
+"process":["n.","流程",""],
+"produce":["n./v.","蔬果、農產品；生產","fresh produce 生鮮蔬果。當名詞時重音在前面。"],
 "product":["n.","產品",""],
+"program":["n.","活動方案、課程；節目；程式",""],
 "project":["n.","專案",""],
+"projector":["n.","投影機",""],
+"promise":["v./n.","答應、保證",""],
 "promote":["v.","升遷；推廣","be promoted to… 升為…。"],
 "proposal":["n.","提案、企劃案",""],
+"protect":["v.","保護",""],
+"provide":["v.","提供",""],
 "public":["adj.","公共的","public garage 公有停車場。"],
 "purchase":["n./v.","購買（的東西）",""],
 "purchasing":["n.","採購","Purchasing Manager 採購經理。"],
 "purpose":["n.","目的","目的題的答案通常在文章開頭。"],
+"put":["v.","放","put together 整理、做出來。"],
 "qualification":["n.","資格、條件",""],
+"quantity":["n.","數量",""],
 "quarter":["n.","一季","last quarter 上一季。"],
 "quarterly":["adj.","每季的",""],
 "question":["n.","問題",""],
 "quick":["adj.","快的","quicker 是比較級。"],
 "quickly":["adv.","快速地",""],
 "quickness":["n.","快速",""],
+"quietly":["adv.","安靜地",""],
 "rain":["n.","雨",""],
 "re":["prep.","關於（信件主旨）","和 regarding 同義。","Re"],
 "read":["v.","讀",""],
+"ready":["adj.","準備好的",""],
+"really":["adv.","真的；非常",""],
+"receipt":["n.","收據","p 不發音。"],
 "receive":["v.","收到",""],
 "recent":["adj.","最近的",""],
+"record":["v./n.","錄影、錄音；紀錄","當動詞時重音在後面，名詞在前面。"],
 "reduce":["v.","減少","reduce costs 降低成本。"],
 "refer":["v.","提到；參考","不及物動詞，要加 to：refer to the manual。"],
 "refund":["n./v.","退款","full refund 全額退款。"],
 "regarding":["prep.","關於","和 about 同義，比較正式。"],
 "regards":["n.","問候","Best regards 敬上（信件結尾）。"],
+"region":["n.","地區",""],
 "regional":["adj.","區域的","regional manager 區域經理。"],
 "register":["v.","登記、報名","register for a workshop 報名工作坊。"],
 "registration":["n.","登記、報名",""],
@@ -893,50 +1276,86 @@ const DICT = {
 "release":["v.","發布",""],
 "relocate":["v.","搬遷、調派",""],
 "remain":["v.","保持；留下","不及物動詞，後面不直接接受詞。"],
+"remember":["v.","記得",""],
 "remind":["v.","提醒","be reminded to V：被提醒要…。"],
+"renovate":["v.","翻新、整修",""],
 "renovation":["n.","整修","closed for renovation 整修中暫停開放。"],
+"rent":["n./v.","租金；租",""],
 "repair":["n./v.","維修",""],
 "repave":["v.","重新鋪路面","re-（再）+ pave（鋪路）。"],
+"replacement":["n.","補發的東西、替換品",""],
 "reply":["v./n.","回覆","reply to an e-mail 回信。"],
 "report":["n./v.","報告",""],
 "reporter":["n.","記者","Part 2 常用 reporter 和 report 發音相近設陷阱。"],
 "representative":["n.","代表；業務員","sales representative 業務代表。"],
 "request":["v./n.","要求","request that + 主詞 + 原形動詞。"],
 "require":["v.","需要；要求","be required 是必須的。"],
+"requirement":["n.","必要條件","徵才廣告的 Requirements 列出應徵條件。"],
+"reschedule":["v.","改時間","re- 是「重新」。"],
+"reservation":["n.","預約、訂位",""],
+"reserve":["v.","預約、保留",""],
+"resident":["n.","居民",""],
 "resource":["n.","資源","human resources 人資（部門）。"],
+"respond":["v.","回覆、回應",""],
 "responsible":["adj.","負責的","be responsible for… 負責…。"],
+"restaurant":["n.","餐廳",""],
 "result":["n.","結果",""],
 "resume":["n.","履歷","也寫作 résumé。"],
-"résumé":["n.","履歷","也寫作 resume。"],
 "return":["v.","退回；回來",""],
 "revenue":["n.","營收",""],
 "review":["v./n.","審閱；評論",""],
-"right":["adj.","對的",""],
+"right":["adj./adv.","對的；正好、就在","right across the street 就在對街。"],
+"road":["n.","道路",""],
 "room":["n.","房間",""],
+"round":["adj./adv.","圓的；整個期間","all year round 全年。"],
 "rule":["n.","規定",""],
+"run":["v.","運作；經營；跑","run behind schedule 進度落後。"],
+"résumé":["n.","履歷","也寫作 resume。"],
 "safety":["n.","安全",""],
+"salary":["n.","薪水",""],
+"sale":["n.","特賣；銷售",""],
 "sales":["n.","銷售（額）","sales figures 銷售數字。"],
 "same":["adj.","相同的","at the same price 同樣的價格。"],
 "sample":["n.","樣品",""],
 "satisfied":["adj.","滿意的","be satisfied with… 對…滿意。"],
 "saturday":["n.","星期六","","Saturday"],
+"save":["v.","節省；儲存；救","That would save us! 那真是救了我們。"],
+"say":["v.","說","過去式 said。"],
 "schedule":["v./n.","安排；時間表","as scheduled 按照預定。"],
+"school":["n.","學校",""],
+"seat":["v./n.","可坐（幾人）；座位","The table seats six. 這張桌子坐六個人。"],
 "second":["adj.","第二的",""],
+"section":["n.","部分、段落",""],
+"security":["n.","安全、安檢",""],
 "see":["v.","看",""],
 "select":["v.","挑選",""],
 "sell":["v.","賣",""],
 "seminar":["n.","研討會",""],
 "send":["v.","寄送","過去式、過去分詞是 sent。"],
+"sentence":["n.","句子",""],
+"separately":["adv.","分開地、另外",""],
+"september":["n.","九月","","September"],
 "series":["n.","系列","單複數同形。"],
+"serve":["v.","服務；供應",""],
 "service":["n.","服務",""],
 "session":["n.","場次、一節","a second session 第二場。"],
+"set":["adj./v.","固定的；設定","set menu 套餐。"],
+"seven":["num.","七",""],
+"several":["det.","好幾個","後面接複數名詞。"],
+"shared":["adj.","共用的","shared folder 共用資料夾。"],
 "she":["pron.","她",""],
+"shift":["n.","（輪班的）班次","during your shift 上班時段。"],
 "shipment":["n.","一批貨；運送",""],
+"shop":["n.","商店",""],
+"shopper":["n.","購物的顧客",""],
 "shopping":["n.","購物",""],
+"short":["adj.","短的；簡短的",""],
 "shortage":["n.","短缺","a shortage of… …短缺。"],
 "should":["aux.","應該","Should you need… 是 If you should need… 的倒裝。"],
-"show":["v.","出示","show your ID 出示證件。"],
+"shouldn't":["","should not 的縮寫",""],
+"show":["v.","出示；顯示；帶…看","show your ID 出示證件；Our records show… 我們的紀錄顯示…。"],
 "shuttle":["n.","接駁車","shuttle service 接駁服務。"],
+"sick":["adj.","生病的",""],
 "sign":["v.","簽名",""],
 "significance":["n.","重要性",""],
 "significant":["adj.","顯著的",""],
@@ -944,45 +1363,77 @@ const DICT = {
 "signify":["v.","表示",""],
 "similar":["adj.","類似的",""],
 "similarly":["adv.","同樣地",""],
+"simple":["adj.","簡單的",""],
 "simply":["adv.","只要","Simply show… 只要出示…就好。"],
 "since":["prep./conj.","自從；因為","since + 時間點，常搭配現在完成式。"],
 "sincerely":["adv.","敬上（信件結尾）","Sincerely, 是信件結尾的敬語。"],
+"single":["adj.","單一的","in a single visit 來一次就…。"],
+"sister":["n.","姊妹",""],
 "site":["n.","網站；地點","Web site 網站。"],
+"six":["num.","六",""],
+"size":["n.","大小、尺寸",""],
 "skill":["n.","技巧",""],
+"skin":["n.","皮膚",""],
+"small":["adj.","小的",""],
 "smartphone":["n.","智慧型手機",""],
+"snack":["n.","點心、零食",""],
 "so":["adv./conj.","如此；所以","so + 形容詞 + that…：如此…以致於。"],
 "software":["n.","軟體","不可數名詞。"],
 "some":["det.","一些",""],
+"someone":["pron.","某人、有人",""],
+"soon":["adv.","很快",""],
+"sorry":["adj.","抱歉的",""],
+"sound":["v./n.","聽起來；聲音","That sounds nice. 聽起來不錯。"],
+"soup":["n.","湯",""],
 "south":["n./adj.","南方；南邊的",""],
 "southeast":["n./adj.","東南",""],
 "space":["n.","空間；名額","Space is limited. 名額有限。"],
 "speak":["v.","說話","speak with + 人：和某人談話。"],
-"speaking":["n.","演說","public speaking 公開演說。"],
+"speaker":["n.","說話者；講者",""],
+"speaking":["n.","說話、演說","public speaking 公開演說。"],
+"special":["adj.","特別的",""],
 "speech":["n.","演講",""],
+"spoken":["adj.","口說的","spoken English 英語口說。"],
 "spreadsheet":["n.","試算表","像 Excel 那種表格軟體。"],
+"spring":["n.","春天",""],
 "staff":["n.","員工（全體）","集合名詞，指整體員工。"],
+"stand":["v.","站；處於（某狀態）","stand empty 空著沒人用。"],
 "standard":["adj.","標準的",""],
 "start":["v.","開始",""],
 "station":["n.","車站",""],
+"stay":["v.","停留；維持","stay the same 維持不變。"],
 "still":["adv.","還、仍然",""],
 "stock":["n.","庫存","out of stock 缺貨；in stock 有貨。"],
+"stop":["v.","停止","stop by 順路去一下。"],
 "store":["n.","商店",""],
+"straight":["adv.","直接地",""],
 "street":["n.","街",""],
 "strictly":["adv.","嚴格地","strictly confidential 極機密。"],
 "subject":["n.","主旨","Subject: 信件主旨。"],
 "submit":["v.","繳交、提交",""],
 "subscription":["n.","訂閱",""],
 "subsidiary":["n.","子公司",""],
+"subtotal":["n.","小計","還沒加運費、扣折扣前的金額。"],
 "subway":["n.","地鐵",""],
 "such":["det.","如此的","such + (a) 形容詞 + 名詞 + that…。"],
+"suggest":["v.","建議；暗示","推論題的 What is suggested…? 是「可以推知什麼」。"],
+"suitcase":["n.","行李箱",""],
+"summer":["n.","夏天",""],
 "sunday":["n.","星期日","","Sunday"],
 "supervisor":["n.","主管",""],
 "supplier":["n.","供應商",""],
 "supply":["n./v.","用品；供應","office supplies 辦公用品；supply room 備品室。"],
 "support":["n./v.","支撐；支援","lumbar support 腰部支撐。"],
+"supposed":["adj.","應該的","be supposed to 應該、預定要。"],
 "sure":["adj.","當然；確定的","Sure. 當然好。"],
 "survey":["n.","調查",""],
+"swimming":["n.","游泳",""],
+"switch":["v.","更換、切換","switch to… 換成…。"],
+"system":["n.","系統",""],
+"table":["n.","桌子；表格",""],
 "take":["v.","拿；搭乘；花費（時間）","take a taxi 搭計程車；takes about an hour 大約花一小時。"],
+"talk":["n./v.","演講、講座；說話","evening talks 晚間講座。"],
+"taste":["n./v.","味道；嚐起來",""],
 "tax":["n.","稅","Part 2 用 taxes 和 taxi 發音相近設陷阱。"],
 "taxi":["n.","計程車",""],
 "team":["n.","團隊",""],
@@ -991,6 +1442,8 @@ const DICT = {
 "tell":["v.","告訴","過去式 told。"],
 "ten":["num.","十",""],
 "tentative":["adj.","暫定的",""],
+"test":["n./v.","測驗、測試",""],
+"text":["n./v.","文字；傳簡訊","I'll text it to you. 我傳簡訊給你。"],
 "textbook":["n.","教科書",""],
 "than":["conj.","比","比較級 + than；no later than 不晚於。小心和 then 的拼字。"],
 "thank":["v.","感謝","Thank you for + V-ing：感謝您…。"],
@@ -1001,12 +1454,21 @@ const DICT = {
 "theirs":["pron.","他們的（東西）","所有格代名詞，後面不能再接名詞。"],
 "them":["pron.","他們（受格）",""],
 "then":["adv.","那時；然後","小心和 than 的拼字。"],
+"there":["adv.","那裡","There is / are… 是「有…」。"],
+"there's":["","there is 的縮寫",""],
 "therefore":["adv.","因此",""],
 "these":["det.","這些",""],
 "they":["pron.","他們",""],
 "they're":["","they are 的縮寫","和 their、there 發音一樣。"],
+"they've":["","they have 的縮寫",""],
+"thing":["n.","事情、東西",""],
+"think":["v.","想、認為",""],
+"third":["num.","第三",""],
 "thirty":["num.","三十","ten thirty 十點半。"],
 "this":["det.","這個",""],
+"those":["pron./det.","那些","those who… …的人。"],
+"though":["adv./conj.","不過；雖然","放在句尾時是「不過」。"],
+"thousand":["num.","千",""],
 "three":["num.","三",""],
 "through":["prep.","通過；透過",""],
 "thursday":["n.","星期四","","Thursday"],
@@ -1014,67 +1476,128 @@ const DICT = {
 "time":["n.","時間；次","by the time… 等到…的時候。"],
 "to":["prep.","到；（不定詞）","Part 5 陷阱：contact 不加 to，refer 要加 to。"],
 "today":["n.","今天",""],
+"together":["adv.","一起",""],
+"tomorrow":["n./adv.","明天",""],
 "too":["adv.","也；太","too + 形容詞 + to V：太…而不能。"],
-"trade":["n.","貿易","trade show 商展。"],
+"tool":["n.","工具",""],
+"topic":["n.","主題",""],
+"total":["n./adj.","總計；總共的",""],
+"tour":["n./v.","導覽、參觀",""],
+"town":["n.","城鎮","out of town 不在本地。"],
+"trade":["n./v.","貿易；交換","trade show 商展；trade days 換日子。"],
+"traffic":["n.","交通（流量）","heavy traffic 塞車。"],
 "train":["n.","火車","train station 火車站。"],
+"trainer":["n.","講師、訓練員",""],
 "training":["n.","訓練",""],
+"transportation":["n.","交通工具","public transportation 大眾運輸。"],
 "travel":["n./v.","旅行；出差","travel expenses 差旅費。"],
 "trip":["n.","旅行","business trip 出差。"],
+"trouble":["n.","困難、麻煩","have trouble + V-ing：做…有困難。"],
+"truck":["n.","卡車",""],
+"true":["adj.","真的、正確的",""],
 "tuesday":["n.","星期二","","Tuesday"],
-"turn":["v.","轉","turn off 關掉。"],
+"turn":["v.","轉；變成","turn off 關掉；turn A into B 把 A 變成 B。"],
 "twelve":["num.","十二",""],
+"twenty":["num.","二十",""],
+"twice":["adv.","兩次、兩倍","twice as many… as… 是…的兩倍。"],
 "two":["num.","二",""],
 "two-year":["adj.","兩年的","two-year warranty 兩年保固。數字加名詞當形容詞時，名詞不加 s。"],
+"type":["n./v.","種類；打字",""],
+"under":["prep.","在…底下；依照","under the current process 依照現在的流程；under the name… 用…的名字（訂位）。"],
+"understand":["v.","了解、理解",""],
 "unfortunately":["adv.","遺憾的是","帶出壞消息。"],
+"unit":["n.","（公寓的）一戶；單位",""],
+"university":["n.","大學",""],
 "unless":["conj.","除非","和 if … not 同義。"],
+"unopened":["adj.","沒拆封的","un- 是「沒有」。"],
 "until":["prep./conj.","直到","持續到某時間點：on vacation until Wednesday 休假到週三。"],
 "up":["adv.","向上","up to 最多；fill up 填滿。"],
+"upload":["v.","上傳",""],
 "urgent":["adj.","緊急的",""],
 "us":["pron.","我們（受格）",""],
 "use":["v.","使用",""],
+"usual":["adj.","平常的","as usual 和平常一樣。"],
 "usually":["adv.","通常",""],
 "vacation":["n.","休假","on vacation 休假中。"],
+"valley":["n.","山谷",""],
+"vegetable":["n.","蔬菜",""],
+"vegetarian":["n.","吃素的人",""],
 "venue":["n.","場地","舉辦活動的地點。"],
 "very":["adv.","非常","very 只修飾原級，不能接 that 子句（要用 so … that）。"],
+"video":["n.","影片",""],
 "visit":["v./n.","拜訪",""],
 "visitor":["n.","訪客",""],
 "volunteer":["v.","自願","volunteer for… 自願參加…。"],
+"vote":["v./n.","投票、表決",""],
+"voucher":["n.","兌換券、抵用券",""],
+"wait":["v.","等",""],
+"walk":["v./n.","走路；散步",""],
 "want":["v.","想要",""],
+"warehouse":["n.","倉庫",""],
 "warranty":["n.","保固",""],
+"watch":["v.","看（影片、比賽）",""],
+"water":["n.","水",""],
+"way":["n.","方法；路","by the way 對了、順帶一提。"],
 "we":["pron.","我們",""],
+"we'd":["","we would 或 we had 的縮寫",""],
+"we'll":["","we will 的縮寫",""],
+"we're":["","we are 的縮寫",""],
+"we've":["","we have 的縮寫",""],
 "weather":["n.","天氣",""],
 "web":["n.","網路","Web site 網站。"],
+"wedding":["n.","婚禮",""],
 "wednesday":["n.","星期三","","Wednesday"],
 "week":["n.","週",""],
+"weekday":["n.","平日","星期一到五。"],
+"weekend":["n.","週末",""],
+"welcome":["int./v.","歡迎",""],
 "what":["pron.","什麼",""],
 "when":["adv.","何時",""],
 "where":["adv.","哪裡",""],
 "whether":["conj.","是否","whether A or B：不論 A 或 B。"],
 "which":["pron.","哪一個；（指物的關係代名詞）","先行詞是物用 which，是人用 who。"],
 "while":["conj.","當…時；然而","連接詞，後面接子句。"],
+"whiteboard":["n.","白板",""],
 "who":["pron.","誰；（指人的關係代名詞，當主詞）",""],
 "who's":["","who is 的縮寫","和 whose 發音一樣。"],
 "whom":["pron.","（指人的關係代名詞，當受詞）",""],
 "whose":["pron.","…的（所有格關係代名詞）","後面直接接名詞：applicants whose résumés…。"],
 "why":["adv.","為什麼",""],
+"wide":["adj.","寬的","相反是 narrow。"],
 "will":["aux.","將會",""],
+"willing":["adj.","願意的","be willing to + V：願意做…。"],
+"window":["n.","窗戶；窗口","ticket window 售票窗口。"],
 "winter":["n.","冬天",""],
 "with":["prep.","和；帶有","with a few minor changes 做了幾處小修改。"],
 "within":["prep.","在…之內","within two weeks 兩週內。"],
+"woman":["n.","女生、女士",""],
+"won't":["","will not 的縮寫",""],
+"wonderful":["adj.","很棒的",""],
 "wood":["n.","木頭","be made of wood 木頭做的。"],
+"wooden":["adj.","木製的",""],
+"word":["n.","字、單字",""],
 "work":["v./n.","工作",""],
 "workshop":["n.","工作坊、研習",""],
+"worried":["adj.","擔心的","be worried about 擔心…。"],
+"worth":["adj.","值（多少錢）的",""],
 "would":["aux.","會（客氣用語）","Would you like…? 要不要…？"],
 "write":["v.","寫",""],
+"writer":["n.","寫訊息的人；作者",""],
+"written":["adj.","書面的","written test 筆試。"],
+"wrong":["adj.","錯的；出問題的","What's wrong with…? …怎麼了？"],
 "year":["n.","年",""],
 "yes":["adv.","是",""],
 "yesterday":["n.","昨天",""],
 "yet":["adv.","還（沒）；已經","否定句的 not yet 是還沒；疑問句的 yet 是已經。"],
 "you":["pron.","你",""],
+"you'd":["","you would 或 you had 的縮寫",""],
+"you'll":["","you will 的縮寫",""],
+"you're":["","you are 的縮寫","和 your 發音一樣。"],
+"you've":["","you have 的縮寫",""],
 "your":["pron.","你的",""]
 };
-const FORMS = {"am":"be","is":"be","are":"be","was":"be","were":"be","been":"be","has":"have","had":"have","did":"do","done":"do","gave":"give","made":"make","paid":"pay","sent":"send","told":"tell","built":"build","chosen":"choose","using":"use","later":"late"};
-const NAMES = new Set(["asia","brightpath","chen","dana","elm","garcia","greenleaf","hiroshi","ito","kevin","kim","larkin","lee","lim","lisa","mei","morgan","novatech","okafor","patel","proseat","raj","rivera","samuel","sandra","singapore","taiwan","tanaka","tokyo","whitfield","wu","xinyi"]);
+const FORMS = {"am":"be","is":"be","are":"be","was":"be","were":"be","been":"be","has":"have","had":"have","did":"do","done":"do","gave":"give","made":"make","paid":"pay","sent":"send","told":"tell","built":"build","chosen":"choose","using":"use","later":"late","took":"take","taken":"take","got":"get","went":"go","gone":"go","said":"say","saw":"see","seen":"see","spoke":"speak","bought":"buy","sold":"sell","held":"hold","kept":"keep","left":"leave","given":"give","became":"become","began":"begin","begun":"begin","broke":"break","forgot":"forget","forgotten":"forget","heard":"hear","children":"child","busiest":"busy","busier":"busy"};
+const NAMES = new Set(["alvarez","angela","asia","bayview","becker","blake","bluebird","brandt","brian","brightpath","chang","chen","cho","collins","cooper","dana","daniel","denver","derek","dunn","elena","elm","expenselink","fairmont","felix","foster","garcia","grace","greenleaf","greenway","halden","harborview","helen","hiroshi","howard","hughes","ito","jin","judith","karen","keller","kenji","kevin","kim","lakeside","larkin","lee","lim","lindgren","lisa","lucas","maple","marcus","martin","mei","miller","milltown","morgan","mori","nakamura","nina","nora","northside","novak","novatech","okafor","olivia","omar","ortega","osaka","osei","patel","paula","petrov","pine","priya","proseat","raj","rao","ray","reyes","rivera","riverton","rosa","ruiz","samuel","sandra","schultz","seo","singapore","stein","sunita","taiwan","tanaka","tokyo","tom","vancouver","victor","westbrook","whitfield","wu","xinyi","yuki"]);
 const PHRASES = {
 "no later than":["phr.","不晚於、最遲在","期限用語：no later than Friday 最晚週五。"],
 "around the clock":["phr.","全天候、24 小時",""],
@@ -1130,9 +1653,88 @@ const PHRASES = {
 "let us know":["phr.","告訴我們","let + 人 + know：通知某人。"],
 "be happy to":["phr.","很樂意","客氣地表示願意幫忙。"],
 "interested in":["phr.","對…有興趣","後面接名詞或 V-ing。"],
-"if possible":["phr.","可能的話",""]
+"if possible":["phr.","可能的話",""],
+"first come, first served":["phr.","先到先得",""],
+"frequently asked questions":["n.","常見問題","縮寫是 FAQ。"],
+"closest in meaning to":["phr.","意思最接近","同義字題的固定問法。"],
+"look forward to":["phr.","期待","後面接名詞或 V-ing。"],
+"in the meantime":["phr.","在這段時間裡",""],
+"in good condition":["phr.","狀況良好",""],
+"look over":["phr.","看過、檢查一遍",""],
+"get back to":["phr.","（稍後）回覆","get back to + 人。"],
+"as long as":["conj.","只要","後面接條件。"],
+"as soon as":["conj.","一…就…",""],
+"set menu":["n.","套餐",""],
+"put together":["phr.","整理、做出來",""],
+"sign up":["phr.","報名","後面接課程或活動時加 for。"],
+"figure out":["phr.","弄懂、想出",""],
+"behind schedule":["phr.","進度落後","相反是 ahead of schedule。"],
+"just in case":["phr.","以防萬一",""],
+"right away":["phr.","馬上","和 immediately 同義。"],
+"right now":["phr.","現在、馬上",""],
+"stop by":["phr.","順路去一下",""],
+"come by":["phr.","過來一趟",""],
+"come along":["phr.","（進度）進行","How is … coming along? …進行得怎麼樣？"],
+"supposed to":["phr.","應該、預定要","be supposed to + V。"],
+"hand out":["phr.","發放",""],
+"go over":["phr.","說明、看過一遍",""],
+"go up":["phr.","上漲、增加","相反是 go down。"],
+"checkout counter":["n.","收銀台",""],
+"break room":["n.","休息室",""],
+"break down":["phr.","（車、機器）故障",""],
+"all year round":["phr.","一年四季、全年",""],
+"count on":["phr.","依靠、信賴",""],
+"take pictures":["phr.","拍照",""],
+"take a break":["phr.","休息一下",""],
+"take place":["phr.","舉行、發生","和 be held 同義。"],
+"gift shop":["n.","禮品店",""],
+"community center":["n.","社區活動中心",""],
+"connecting flight":["n.","轉機的班機",""],
+"boarding pass":["n.","登機證",""],
+"fill out":["phr.","填寫（表格）",""],
+"day pass":["n.","單日票",""],
+"day out":["n.","出遊一天",""],
+"out of town":["phr.","不在本地、出遠門",""],
+"in my place":["phr.","代替我",""],
+"laundry room":["n.","洗衣間",""],
+"city council":["n.","市議會",""],
+"fresh produce":["n.","生鮮蔬果",""],
+"baked goods":["n.","麵包糕點類",""],
+"no longer":["phr.","不再",""],
+"business day":["n.","工作天","不含週末和假日。"],
+"in addition":["phr.","此外",""],
+"travel voucher":["n.","旅遊抵用券",""],
+"travel agency":["n.","旅行社",""],
+"price estimate":["n.","報價、估價",""],
+"sold out":["phr.","賣完了",""],
+"according to":["prep.","根據",""],
+"at least":["phr.","至少","相反是 at most（最多）。"],
+"less than":["phr.","不到、少於",""],
+"of course":["phr.","當然",""],
+"by the way":["phr.","對了、順帶一提",""],
+"by mistake":["phr.","不小心弄錯",""],
+"next door":["phr.","在隔壁",""],
+"write down":["phr.","寫下來",""],
+"be sure to":["phr.","一定要、記得要",""],
+"work for you":["phr.","（時間）你可以","Does Friday work for you? 你星期五可以嗎？"],
+"work from home":["phr.","在家工作",""],
+"instead of":["prep.","而不是","後面接被換掉的那個。"],
+"because of":["prep.","因為","後面接名詞；because 後面接句子。"],
+"a lot of":["phr.","很多",""],
+"hear from":["phr.","收到…的消息",""],
+"pick up":["phr.","拿取；接（人）",""],
+"look for":["phr.","尋找、徵求",""],
+"percent off":["phr.","折扣","30 percent off 是打七折。"],
+"for free":["phr.","免費",""],
+"for a while":["phr.","一陣子",""],
+"air pollution":["n.","空氣污染",""],
+"driver's license":["n.","駕照",""],
+"public transportation":["n.","大眾運輸",""],
+"contact information":["n.","聯絡資料",""],
+"heating and cooling":["n.","冷暖氣",""],
+"main office":["n.","總公司",""]
 };
-const PH_ALIAS = {"don't hesitate to":"do not hesitate to","in detail":"in more detail","turns off":"turn off","turned off":"turn off","fills up":"fill up","filled up":"fill up","taking the time":"take the time","took the time":"take the time"};
+const PH_ALIAS = {"don't hesitate to":"do not hesitate to","in detail":"in more detail","turns off":"turn off","turned off":"turn off","fills up":"fill up","filled up":"fill up","taking the time":"take the time","took the time":"take the time","looking forward to":"look forward to","look it over":"look over","signed up":"sign up","coming along":"come along","broke down":"break down","taking a break":"take a break","took place":"take place","checkout counters":"checkout counter","business days":"business day","works for you":"work for you","picked up":"pick up","looking for":"look for"};
 
 /* ---------------- Word lookup: find the dictionary entry for a word in the text ---------------- */
 const WORD_RE = /[0-9]+[A-Za-z]+|[AaPp]\.[Mm]\.|[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
@@ -1220,6 +1822,205 @@ const P2 = [
   {id:"p2-12",q:"Which hotel did you book for the conference?",o:["The one next to the convention center.","I enjoyed reading that book.","For three nights."],a:0,ex:"Which 問「哪一個」，(A) 用 the one… 指出是哪間飯店。(B) 是 book 一字多義的陷阱；(C) 回答住幾晚。",zh:"你參加研討會訂了哪間飯店？——會議中心旁邊那間。"}
 ];
 
+/* Parts 3 and 4: one conversation or talk with three questions, read aloud by the browser.
+   kind   what the direction line calls it ("Questions 1 through 3 refer to the following …")
+   cast   the voice each speaker gets, f or m
+   lines  [speaker, English, 中文]
+   gfx    a printed chart shown beside the questions: {t title, rows with the header first}
+   qs     like Part 7; ref is a piece of the sentence that holds the answer, marked in the script afterwards.
+   title gives the topic away, so it only appears after the answers are checked. */
+const P3 = [
+  {id:"p3-1",title:"同事對話 · 印表機壞了",en:"Coworkers · A broken printer",kind:"conversation",cast:{W:"f",M:"m"},
+   lines:[
+     ["W","Hi, Daniel. Do you know what's wrong with the color printer? I need thirty copies of this brochure for my ten o'clock client meeting.","嗨，Daniel。你知道彩色印表機怎麼了嗎？我十點要跟客戶開會，這本手冊要印三十份。"],
+     ["M","It's been down since yesterday afternoon. A technician is supposed to come by at eleven.","它從昨天下午就壞了。技術人員應該十一點會過來。"],
+     ["W","That's too late for me. The clients will be here in less than an hour.","那對我來說太晚了。客戶不到一小時就會到。"],
+     ["M","Why don't you use the printer in the marketing department on the third floor? I can call them and let them know you're coming.","你要不要用三樓行銷部的印表機？我可以打電話跟他們說你要過去。"],
+     ["W","That would be a big help. I'll go get my files right now.","那真是幫了大忙。我現在就去拿檔案。"]
+   ],
+   qs:[
+     {q:"What problem does the woman have?",o:["A client meeting was canceled.","A printer is not working.","Some brochures are missing.","A technician made a mistake."],a:1,ref:"It's been down since yesterday afternoon.",ex:"女生問彩色印表機怎麼了，男生回答 It's been down since yesterday afternoon。機器的 down 是「故障」，換句話說就是 not working。"},
+     {q:"What does the man suggest the woman do?",o:["Postpone the meeting","E-mail the brochure to her clients","Use a printer on another floor","Order more paper"],a:2,ref:"Why don't you use the printer",ex:"Why don't you…? 不是在問原因，是在給建議：用三樓行銷部的印表機。"},
+     {q:"What does the man offer to do?",o:["Make a phone call","Meet the clients","Carry some files","Repair the machine"],a:0,ref:"I can call them",ex:"offer to do 問的是「他主動說要幫什麼忙」，要聽 I can…。男生說 I can call them，就是 make a phone call。"}
+   ]},
+  {id:"p3-2",title:"電話對話 · 餐廳訂位加人",en:"Phone call · Changing a reservation",kind:"conversation",cast:{M:"m",W:"f"},
+   lines:[
+     ["M","Good afternoon, Harborview Grill. How can I help you?","午安，Harborview Grill，您需要什麼服務？"],
+     ["W","Hi, I have a reservation for this Friday at seven under the name Collins. I booked a table for six, but two more people from my office are going to join us.","你好，我訂了這週五七點的位子，名字是 Collins。我訂六人桌，但公司還有兩個人要一起來。"],
+     ["M","Let me check. Our largest table in the main dining room seats six, but we do have a private room that's free that evening. It holds up to twelve people.","我查一下。大廳最大的桌子坐六位，不過我們有一間包廂那天晚上有空，最多可以坐十二位。"],
+     ["W","That sounds nice. Does it cost extra?","聽起來不錯。要另外加錢嗎？"],
+     ["M","There's no room charge as long as your group orders from our set menu. I can e-mail it to you so you can look it over.","只要你們點套餐，就不收包廂費。我可以把菜單寄給您看看。"],
+     ["W","Yes, please do. I'll get back to you by tomorrow morning.","好，麻煩你。我明天早上前回覆你。"]
+   ],
+   qs:[
+     {q:"Why is the woman calling?",o:["To cancel a reservation","To ask for directions","To complain about a meal","To add people to her group"],a:3,ref:"two more people from my office are going to join us",ex:"她訂的是六人桌，但 two more people… are going to join us，所以打來加人。"},
+     {q:"What does the man say about the private room?",o:["It is available on Friday.","It is being renovated.","It seats only six people.","It is on the second floor."],a:0,ref:"we do have a private room that's free that evening",ex:"free that evening 的 free 是「有空」，不是「免費」，換句話說就是 available。坐六位的是大廳的桌子，包廂可以坐十二位。"},
+     {q:"What will the man most likely do next?",o:["Call another restaurant","Send a menu","Prepare a bill","Speak with the chef"],a:1,ref:"I can e-mail it to you so you can look it over.",ex:"男生說 I can e-mail it to you，it 指前一句的 set menu；女生說 Yes, please do，所以他接下來會寄菜單。"}
+   ]},
+  {id:"p3-3",title:"同事對話 · 趕業績報告",en:"Coworkers · Finishing a report",kind:"conversation",cast:{W:"f",M:"m"},
+   lines:[
+     ["W","Marcus, how is the sales report coming along? Ms. Ortega wants it on her desk by noon.","Marcus，業績報告做得怎麼樣了？Ortega 小姐中午前就要。"],
+     ["M","I've finished the first two sections, but I'm still waiting for the figures from the Denver office. They promised to send them last night.","前兩個部分寫好了，但我還在等丹佛辦公室的數字。他們本來答應昨晚寄過來。"],
+     ["W","Hmm, it's already ten thirty.","嗯，已經十點半了。"],
+     ["M","I know. I've left them two messages. If I don't hear from them in the next fifteen minutes, I'll call their manager directly.","我知道。我已經留言兩次了。十五分鐘內再沒消息，我就直接打給他們經理。"],
+     ["W","OK. In the meantime, I can put together the charts for the sections you've finished.","好。這段時間我可以先把你寫好的部分的圖表做出來。"],
+     ["M","Thanks. The files are in the shared folder.","謝謝。檔案在共用資料夾裡。"]
+   ],
+   qs:[
+     {q:"What are the speakers mainly discussing?",o:["A job opening","A trip to Denver","A sales report","A new manager"],a:2,ref:"how is the sales report coming along?",ex:"主旨題聽開頭：how is the sales report coming along?（業績報告進度如何）。丹佛只是還沒把數字寄來的那個辦公室。"},
+     {q:"Why does the woman say, \"it's already ten thirty\"?",o:["To suggest taking a break","To express concern about a deadline","To correct the time of a meeting","To explain why she is late"],a:1,ref:"Ms. Ortega wants it on her desk by noon.",ex:"意圖題要看前後文：報告中午前要交，丹佛的數字卻還沒來，她提醒「已經十點半了」，是擔心來不及。"},
+     {q:"What does the woman offer to do?",o:["Prepare some charts","Contact the Denver office","Talk to Ms. Ortega","Organize a folder"],a:0,ref:"I can put together the charts",ex:"她說 I can put together the charts。put together 是「做出來、整理好」，和 prepare 同義。聯絡丹佛的是男生。"}
+   ]},
+  {id:"p3-4",title:"同事對話 · 星期四的訓練課（圖表題）",en:"Coworkers · Thursday training, with a schedule",kind:"conversation and schedule",cast:{M:"m",W:"f"},
+   gfx:{t:"Training Schedule: Thursday",rows:[["Time","Session","Room"],["9:00 A.M.","Safety Basics","101"],["10:30 A.M.","New Software","204"],["1:00 P.M.","Customer Calls","105"],["2:30 P.M.","Team Planning","202"]]},
+   lines:[
+     ["M","Hi, Priya. Are you going to any of the training sessions on Thursday?","嗨，Priya。星期四的訓練課妳會去上嗎？"],
+     ["W","Yes, I signed up for the one on the new software. I still can't figure out how to enter orders in the system.","會，我報名了新軟體那一堂。我到現在還弄不懂怎麼在系統裡輸入訂單。"],
+     ["M","Me neither. I wanted to go to that one, too, but I have a dentist appointment that morning.","我也不會。我本來也想上那一堂，但我那天早上要看牙醫。"],
+     ["W","That's too bad. They're going to record it, though, so you can watch the video on the company Web site the next day.","真可惜。不過他們會錄影，隔天可以在公司網站上看。"],
+     ["M","Oh, good. By the way, did you hear that they've changed the room? The projector in 204 isn't working, so they've moved it next door to 206.","喔，太好了。對了，妳有聽說換教室了嗎？204 的投影機壞了，所以改到隔壁的 206。"],
+     ["W","Thanks for telling me. I would have gone to the wrong room.","謝謝你告訴我，不然我就跑錯教室了。"]
+   ],
+   qs:[
+     {q:"Look at the graphic. What time will the woman's training session begin?",o:["At 9:00 A.M.","At 10:30 A.M.","At 1:00 P.M.","At 2:30 P.M."],a:1,keep:true,ref:"I signed up for the one on the new software.",ex:"圖表題要把聽到的跟圖表對起來：她報名 the one on the new software，表上 New Software 是 10:30 A.M.。"},
+     {q:"Why will the man miss the session?",o:["He is going on a business trip.","He already knows the software.","He forgot to sign up.","He has an appointment."],a:3,ref:"I have a dentist appointment that morning",ex:"男生說 I have a dentist appointment that morning，那天早上要看牙醫。"},
+     {q:"What problem does the man mention?",o:["A room is too small.","A trainer is sick.","Some equipment is not working.","A video has not been posted."],a:2,ref:"The projector in 204 isn't working",ex:"projector（投影機）在選項裡換成範圍比較大的 equipment（設備）。聽力選項很常這樣換句話說。"}
+   ]},
+  {id:"p3-5",title:"三人對話 · 新人第一天",en:"Three speakers · First day at work",kind:"conversation with three speakers",cast:{M:"m",W1:"f",W2:"f"},
+   lines:[
+     ["M","Good morning. I'm Kenji Mori. It's my first day in the accounting department.","早安，我是 Kenji Mori，今天第一天到會計部上班。"],
+     ["W1","Welcome, Kenji! I'm Helen from human resources, and this is Rosa, your team leader.","歡迎，Kenji！我是人資部的 Helen，這位是你的組長 Rosa。"],
+     ["W2","Nice to meet you. We're really glad you're here. This is our busiest month of the year.","很高興認識你。你來真是太好了，這是我們一年裡最忙的一個月。"],
+     ["M","I'm happy to help. Where should I start?","我很樂意幫忙。我該從哪裡開始？"],
+     ["W1","First, I'll need a copy of your ID and your bank information so that we can pay you.","首先，我需要你的證件影本和銀行資料，這樣才能發薪水給你。"],
+     ["M","I have my ID here, but I left my bank information at home.","證件我有帶，但銀行資料放在家裡。"],
+     ["W1","No problem. Just e-mail it to me by the end of the day.","沒關係，今天下班前寄給我就好。"],
+     ["W2","When you're finished here, come up to the fifth floor. I'll show you your desk and introduce you to the team.","這邊辦完後，上來五樓。我帶你去看座位，再把你介紹給大家。"]
+   ],
+   qs:[
+     {q:"Who most likely is the man?",o:["A new employee","A bank clerk","A job applicant","A client"],a:0,ref:"It's my first day in the accounting department.",ex:"It's my first day in the accounting department，第一天上班，所以是新進員工。job applicant 是還在應徵的人。"},
+     {q:"What did the man forget to bring?",o:["His ID","A signed contract","His bank information","A laptop computer"],a:2,ref:"I left my bank information at home",ex:"leave 東西 at home 是「忘在家裡」。他說證件有帶，忘的是 bank information。"},
+     {q:"What will the man do on the fifth floor?",o:["Attend a presentation","Meet his coworkers","Have his photo taken","Pick up a key"],a:1,ref:"introduce you to the team",ex:"Rosa 請他上五樓，要 introduce you to the team，也就是去認識同事（coworkers）。"}
+   ]},
+  {id:"p3-6",title:"店員和顧客 · 換咖啡機",en:"At a store · Exchanging a coffee maker",kind:"conversation",cast:{W:"f",M:"m"},
+   lines:[
+     ["W","Excuse me. I bought this coffee maker here last week, but it stopped working after two days.","不好意思，我上星期在這裡買了這台咖啡機，但用兩天就壞了。"],
+     ["M","I'm sorry to hear that. Do you have your receipt with you?","真是抱歉。您有帶收據嗎？"],
+     ["W","Yes, here it is. I'd like to exchange it for another one, if possible.","有，在這裡。可以的話，我想換一台。"],
+     ["M","Let me see. I'm afraid this model is sold out, but we're expecting more next Tuesday. Or I can give you a full refund today.","我看看。這一款恐怕賣完了，不過下星期二會再進貨。或者我今天可以全額退費給您。"],
+     ["W","I really like this one, so I don't mind waiting. Could you hold one for me?","我很喜歡這一款，等一下沒關係。可以幫我留一台嗎？"],
+     ["M","Of course. Just write down your name and phone number here, and we'll call you as soon as it arrives.","當然可以。請在這裡寫下您的姓名和電話，貨一到我們就通知您。"]
+   ],
+   qs:[
+     {q:"Where most likely are the speakers?",o:["At a coffee shop","At a repair shop","At a post office","At an appliance store"],a:3,ref:"I bought this coffee maker here last week",ex:"coffee maker 是咖啡機，而且是在 here 買的，所以是家電行。聽到 coffee 就選 coffee shop 是常見陷阱。"},
+     {q:"What does the woman want to do?",o:["Get her money back","Exchange an item","Buy a different model","Speak with a manager"],a:1,ref:"I'd like to exchange it for another one",ex:"她說 I'd like to exchange it for another one。店員有提到可以退費（refund），但她選擇等換貨。"},
+     {q:"What does the man ask the woman to do?",o:["Write down her contact information","Fill out a survey","Come back with a receipt","Choose another color"],a:0,ref:"Just write down your name and phone number here",ex:"name and phone number 換成 contact information（聯絡資料）。收據她已經帶來了。"}
+   ]},
+  {id:"p3-7",title:"電話對話 · 桌子晚到",en:"Phone call · A late delivery",kind:"conversation",cast:{M:"m",W:"f"},
+   lines:[
+     ["M","Hi, this is Omar from Elm Street Furniture. I'm calling about the desks you ordered. Our driver is running behind schedule because a road is closed.","您好，我是 Elm Street 家具的 Omar，打來跟您說您訂的桌子。因為有條路封閉，我們的司機會晚到。"],
+     ["W","Oh, no. Our new office opens tomorrow, so we really need them today. When do you think he'll get here?","糟糕，我們的新辦公室明天就要啟用，今天一定要有桌子。你覺得他幾點會到？"],
+     ["M","Probably around four instead of two. Will someone still be there to let him in?","大概四點左右，不是兩點了。那時候還有人可以幫他開門嗎？"],
+     ["W","I have to leave at three thirty, but the building manager will be here until six. I'll ask him to meet the driver at the back entrance.","我三點半要離開，但大樓管理員會待到六點。我請他到後門等司機。"],
+     ["M","Perfect. Could you give me his phone number, just in case?","太好了。可以給我他的電話嗎？以防萬一。"],
+     ["W","Sure. I'll text it to you right away.","好，我馬上傳簡訊給你。"]
+   ],
+   qs:[
+     {q:"Why is the delivery late?",o:["A truck broke down.","An order was lost.","A road is closed.","A driver is sick."],a:2,ref:"because a road is closed",ex:"原因直接在 because 後面：because a road is closed。running behind schedule 是「進度落後、晚到」。"},
+     {q:"When will the desks most likely arrive?",o:["At 2:00","At 3:30","At 4:00","At 6:00"],a:2,keep:true,ref:"Probably around four instead of two.",ex:"around four instead of two：instead of 後面接的是原本的時間，所以改成四點左右。三點半是女生要離開的時間，六點是管理員離開的時間。"},
+     {q:"What will the woman do next?",o:["Send a phone number","Go to the back entrance","Cancel an order","Call the driver"],a:0,ref:"I'll text it to you right away.",ex:"I'll text it to you right away，it 指大樓管理員的電話號碼。到後門等司機的是管理員，不是她。"}
+   ]},
+  {id:"p3-8",title:"同事對話 · 新果汁的包裝",en:"Coworkers · Packaging for a new juice",kind:"conversation",cast:{W:"f",M:"m"},
+   lines:[
+     ["W","Victor, have you seen the customer survey results? Most people love the taste of our new juice, but they don't like the packaging.","Victor，你看到顧客問卷的結果了嗎？大部分的人很喜歡新果汁的味道，但不喜歡包裝。"],
+     ["M","I noticed that, too. Several people said the bottles were hard to open, especially older customers.","我也注意到了。有好幾個人說瓶子很難開，尤其是年紀比較大的顧客。"],
+     ["W","Right. I think we should switch to a wider cap before we start selling it nationwide in March.","對。我覺得三月全國開賣之前，應該換成比較寬的瓶蓋。"],
+     ["M","I agree, but the factory has already made fifty thousand of the current caps. Changing them now would be expensive.","我同意，但工廠已經做了五萬個現在的瓶蓋，現在換會很花錢。"],
+     ["W","That's true. But if customers can't open the bottle, they won't buy it a second time.","沒錯。可是顧客打不開瓶子，就不會再買第二次。"],
+     ["M","Good point. I'll ask the factory for a price estimate this afternoon. Then we can present both options to the director on Thursday.","有道理。我今天下午跟工廠要一份報價，星期四就能把兩個方案一起報告給主管。"]
+   ],
+   qs:[
+     {q:"What type of product are the speakers discussing?",o:["A snack","A kitchen tool","A skin cream","A beverage"],a:3,ref:"the taste of our new juice",ex:"juice（果汁）在選項裡換成 beverage（飲料）。"},
+     {q:"What did some customers complain about?",o:["The price","The packaging","The taste","The delivery time"],a:1,ref:"they don't like the packaging",ex:"they don't like the packaging。味道（taste）大家是喜歡的，不要選反。"},
+     {q:"What does the man say he will do this afternoon?",o:["Visit some customers","Give a presentation","Request a cost estimate","Order more caps"],a:2,ref:"I'll ask the factory for a price estimate this afternoon.",ex:"ask for a price estimate 換成 request a cost estimate。跟主管報告（present）是星期四的事。"}
+   ]}
+];
+
+const P4 = [
+  {id:"p4-1",title:"電話留言 · 改看牙的時間",en:"Telephone message · Dental appointment",kind:"telephone message",cast:{M:"m"},
+   lines:[
+     ["M","Hello, this message is for Ms. Nakamura. This is Brian Foster from Lakeside Dental Clinic.","您好，這則留言是給 Nakamura 小姐的。我是 Lakeside 牙醫診所的 Brian Foster。"],
+     ["M","I'm calling about your appointment on Wednesday at two thirty. Unfortunately, Dr. Reyes has to attend a conference that afternoon, so we'd like to move you to a different time.","我打來是要談您星期三兩點半的預約。很抱歉，Reyes 醫師那天下午要參加研討會，所以想幫您改時間。"],
+     ["M","She's free on Thursday morning at nine or Friday at eleven. If neither of those times works for you, Dr. Novak can see you on Wednesday at two thirty.","她星期四早上九點或星期五十一點有空。如果這兩個時間都不方便，Novak 醫師可以在星期三兩點半幫您看診。"],
+     ["M","Please call us back at 555-0147 by noon tomorrow to let us know what you'd prefer. Thank you.","請在明天中午前回電 555-0147，告訴我們您想選哪一個。謝謝。"]
+   ],
+   qs:[
+     {q:"What is the purpose of the message?",o:["To confirm a payment","To introduce a new doctor","To reschedule an appointment","To offer a discount"],a:2,ref:"we'd like to move you to a different time",ex:"we'd like to move you to a different time（想幫您改時間）就是 reschedule an appointment。電話留言的目的通常在 I'm calling about… 後面一兩句。"},
+     {q:"What does the speaker say about Dr. Reyes?",o:["She will be at a conference.","She is on vacation.","She no longer works at the clinic.","She is Dr. Novak's assistant."],a:0,ref:"Dr. Reyes has to attend a conference that afternoon",ex:"Dr. Reyes has to attend a conference that afternoon，那天下午要參加研討會。"},
+     {q:"What is the listener asked to do?",o:["Fill out a form","Return a phone call","Visit the clinic today","Send an e-mail"],a:1,ref:"Please call us back",ex:"Please call us back（請回電）換成 return a phone call。留言最後通常會說希望對方做什麼。"}
+   ]},
+  {id:"p4-2",title:"機場廣播 · 班機延誤",en:"Airport announcement · A delayed flight",kind:"announcement",cast:{W:"f"},
+   lines:[
+     ["W","Attention, passengers on Flight 728 to Osaka. Because of a mechanical problem, this flight will now leave from Gate 22 instead of Gate 14. Boarding will begin at three fifteen, about forty minutes later than scheduled.","搭乘 728 班機前往大阪的旅客請注意。因為機械問題，本班機改由 22 號登機門出發，不是 14 號。登機時間是三點十五分，比原定時間晚約四十分鐘。"],
+     ["W","We apologize for the delay. While you wait, please stop by the service counter next to Gate 22, where our staff will give you a voucher for a free drink and snack.","很抱歉造成延誤。等候的時候，請到 22 號登機門旁邊的服務櫃台，工作人員會給您一張免費飲料和點心的兌換券。"],
+     ["W","If you have a connecting flight in Osaka, please speak to a staff member now so that we can help you change your ticket. Thank you for your patience.","如果您要在大阪轉機，請現在就跟工作人員說，我們會協助您改票。謝謝您耐心等候。"]
+   ],
+   qs:[
+     {q:"What is the announcement mainly about?",o:["A delayed flight","A lost bag","A new airport shop","A change in security rules"],a:0,ref:"about forty minutes later than scheduled",ex:"換登機門、登機比原定晚四十分鐘（later than scheduled），整段在講班機延誤。"},
+     {q:"What will passengers receive at the service counter?",o:["A new boarding pass","A map of the airport","A full refund","A food and drink voucher"],a:3,ref:"a voucher for a free drink and snack",ex:"a voucher for a free drink and snack。drink and snack 換成 food and drink，voucher 是兌換券。"},
+     {q:"Who should speak to a staff member now?",o:["Passengers with heavy luggage","Passengers with a connecting flight","Passengers with small children","Passengers who booked online"],a:1,ref:"If you have a connecting flight in Osaka",ex:"If you have a connecting flight in Osaka, please speak to a staff member now。connecting flight 是轉機的班機。"}
+   ]},
+  {id:"p4-3",title:"會議摘錄 · 週末特賣",en:"Excerpt from a meeting · Weekend sale",kind:"excerpt from a meeting",cast:{W:"f"},
+   lines:[
+     ["W","Good morning, everyone. Before we open the store today, I'd like to go over a few things about this weekend's sale.","大家早。今天開店之前，我想跟大家說幾件週末特賣的事。"],
+     ["W","We're expecting twice as many customers as usual, so all of the checkout counters will be open. Last year, some customers had to wait over twenty minutes to pay, and we got a lot of complaints. We can't let that happen again.","我們預期客人會是平常的兩倍，所以收銀台會全部開放。去年有些客人排了二十多分鐘才結到帳，我們收到很多抱怨。不能再發生這種事了。"],
+     ["W","This time, Angela will stand at the front entrance and hand out store maps, and two people from the main office will help us bag items.","這次 Angela 會站在前門發店內地圖，總公司也會派兩個人來幫忙裝袋。"],
+     ["W","One more thing. The break room will be full of boxes until Sunday, so please take your breaks in the meeting room on the second floor.","還有一件事。休息室到星期日之前都會堆滿箱子，所以請到二樓的會議室休息。"]
+   ],
+   qs:[
+     {q:"Who most likely are the listeners?",o:["Shoppers","Delivery drivers","Store employees","Reporters"],a:2,ref:"Before we open the store today",ex:"Before we open the store today 之後一路在交代收銀台、裝袋、休息時間，對象是店員。"},
+     {q:"What does the speaker imply when she says, \"We can't let that happen again\"?",o:["The store will not have another sale.","Customers should not have to wait long.","Prices were too low last year.","Some products were damaged."],a:1,ref:"some customers had to wait over twenty minutes to pay",ex:"that 指前一句：客人排了二十多分鐘才結帳，還引來抱怨。所以她的意思是今年不能再讓客人等那麼久。"},
+     {q:"Where should the listeners take their breaks this weekend?",o:["In the break room","At the main office","Near the front entrance","In a meeting room"],a:3,ref:"please take your breaks in the meeting room on the second floor",ex:"休息室堆滿箱子，所以 please take your breaks in the meeting room。先聽到的 break room 是陷阱。"}
+   ]},
+  {id:"p4-4",title:"廣播廣告 · 冷暖氣公司",en:"Advertisement · Heating and cooling",kind:"advertisement",cast:{M:"m"},
+   lines:[
+     ["M","Is your office too hot in summer and too cold in winter? Call Greenway Heating and Cooling. For more than twenty years, we've kept local businesses comfortable all year round.","您的辦公室夏天太熱、冬天太冷嗎？請找 Greenway 冷暖氣公司。二十多年來，我們讓在地公司一年四季都舒適。"],
+     ["M","Our technicians can check your system, clean it, and fix most problems in a single visit. And this month only, new customers get thirty percent off their first inspection.","我們的技術人員可以檢查、清潔您的系統，大部分問題跑一趟就能修好。而且只限這個月，新客戶第一次檢查打七折。"],
+     ["M","Worried about your busy schedule? We're open seven days a week, and we can even come at night after your staff has gone home.","擔心行程太滿嗎？我們一週七天都營業，甚至可以在員工下班後的晚上過去。"],
+     ["M","Visit our Web site to read reviews from our customers. Greenway Heating and Cooling: comfort you can count on.","歡迎到我們的網站看客戶評價。Greenway 冷暖氣公司，值得信賴的舒適。"]
+   ],
+   qs:[
+     {q:"What kind of business is being advertised?",o:["A cleaning company","An office furniture store","A travel agency","A heating and cooling service"],a:3,ref:"Call Greenway Heating and Cooling.",ex:"Greenway Heating and Cooling 就是冷暖氣公司。技術人員雖然會 clean 系統，但不是清潔公司。"},
+     {q:"What is offered to new customers this month?",o:["A discount","A free filter","A longer warranty","A gift card"],a:0,ref:"new customers get thirty percent off their first inspection",ex:"thirty percent off 是打七折，換句話說就是 discount。"},
+     {q:"What can customers do on the Web site?",o:["Chat with a technician","Watch a repair video","Read customer reviews","Download a manual"],a:2,ref:"Visit our Web site to read reviews from our customers.",ex:"Visit our Web site to read reviews from our customers，可以看客戶評價。"}
+   ]},
+  {id:"p4-5",title:"導覽 · 市立博物館（圖表題）",en:"Tour · City museum, with a floor guide",kind:"talk and floor guide",cast:{W:"f"},
+   gfx:{t:"Riverton City Museum: Floor Guide",rows:[["Floor","Area"],["4","Special Exhibition"],["3","Modern Art"],["2","Local History"],["1","Ticket Office, Gift Shop"]]},
+   lines:[
+     ["W","Welcome to the Riverton City Museum. My name is Grace, and I'll be your guide this morning. Our tour will last about ninety minutes.","歡迎來到 Riverton 市立博物館。我是 Grace，今天早上由我為大家導覽，全程大約九十分鐘。"],
+     ["W","We usually start with the modern art collection, but a school group is up there right now, so we'll begin on the second floor instead. After that, we'll take the elevator up to see this month's special exhibition.","我們通常從現代藝術收藏開始，但現在有學校團體在上面，所以改從二樓開始。之後再搭電梯上去看這個月的特展。"],
+     ["W","You may take pictures in the museum, but please remember not to use a flash.","館內可以拍照，但請記得不要開閃光燈。"],
+     ["W","And at the end of the tour, be sure to stop by the gift shop. If you show your ticket there, you'll get ten percent off anything you buy today.","導覽結束後，別忘了到禮品店逛逛。在那裡出示門票，今天買什麼都打九折。"]
+   ],
+   qs:[
+     {q:"Look at the graphic. What will the listeners see first?",o:["Modern Art","Local History","Special Exhibition","Gift Shop"],a:1,ref:"we'll begin on the second floor instead",ex:"平常從 modern art 開始，但今天 we'll begin on the second floor instead。樓層表上二樓是 Local History。instead 後面才是真正的安排。"},
+     {q:"What are the listeners reminded about?",o:["Not using a flash","Turning off their phones","Speaking quietly","Leaving their bags"],a:0,ref:"please remember not to use a flash",ex:"please remember not to use a flash，提醒拍照不要開閃光燈。"},
+     {q:"How can the listeners get a discount?",o:["By joining a club","By writing a review","By coming back on a weekday","By showing their tickets"],a:3,ref:"If you show your ticket there",ex:"If you show your ticket there, you'll get ten percent off，在禮品店出示門票就打九折。"}
+   ]},
+  {id:"p4-6",title:"地方新聞 · 新工廠",en:"News report · A new factory",kind:"news report",cast:{M:"m"},
+   lines:[
+     ["M","And now for local business news. Fairmont Foods, the largest bakery company in the region, announced yesterday that it will build a second factory just outside Milltown.","接下來是地方商業新聞。本地區最大的烘焙公司 Fairmont Foods 昨天宣布，將在 Milltown 近郊蓋第二座工廠。"],
+     ["M","Construction will begin in April, and the factory is expected to open in the fall of next year. The company plans to hire about two hundred people, mostly from the local area.","工程四月動工，預計明年秋天啟用。公司打算雇用大約兩百人，大多數是當地居民。"],
+     ["M","Some residents, however, are worried about traffic on the narrow roads nearby. The city will hold a public meeting at the community center on January 12 to hear their opinions.","不過有些居民擔心附近小路的交通。市府一月十二日會在社區中心舉辦公開說明會，聽大家的意見。"],
+     ["M","We'll be back with the weather after this short break.","短暫休息之後，回來為您播報天氣。"]
+   ],
+   qs:[
+     {q:"What is the news report mainly about?",o:["The opening of a restaurant","A food festival","Plans for a new factory","An election"],a:2,ref:"it will build a second factory just outside Milltown",ex:"Fairmont Foods 宣布 will build a second factory，後面講的動工、徵人、交通都跟新工廠有關。"},
+     {q:"What are some residents concerned about?",o:["Traffic","Noise","Food prices","Air pollution"],a:0,ref:"are worried about traffic",ex:"are worried about traffic。worried about 換成 concerned about，都是「擔心」。"},
+     {q:"What will happen on January 12?",o:["Construction will begin.","A public meeting will be held.","A factory will open.","Job interviews will take place."],a:1,ref:"The city will hold a public meeting at the community center on January 12",ex:"The city will hold a public meeting… on January 12。動工是四月，啟用是明年秋天，日期要分清楚。"}
+   ]}
+];
+
 const P6 = [
   {id:"p6-1",title:"E-mail · 停車場關閉通知",
    head:"To: All Staff<br>From: Facilities Management<br>Date: November 27<br>Subject: North parking lot closure",
@@ -1241,6 +2042,7 @@ const P6 = [
    ]}
 ];
 
+/* Part 7. One text: head and body. Two or three texts: docs [{t kind of text, head, body}]. keep:true holds the option order. */
 const P7 = [
   {id:"p7-1",title:"簡訊對話",head:"",
    body:`<div class="chat">
@@ -1281,6 +2083,211 @@ const P7 = [
      {q:"Where did Ms. Lim meet Mr. Tanaka?",o:["At a trade show","Through a mutual colleague","On a business trip","At a job interview"],a:0,ex:"信中說他們在 Asia Tech Expo 聊過。Expo（博覽會）換句話說就是 trade show（商展）。"},
      {q:"What is the main purpose of the e-mail?",o:["To arrange a meeting","To complain about a late delivery","To confirm an order","To apply for a job"],a:0,ex:"第二段 I would like to schedule a meeting… 就是寫信目的。目的題的答案通常在前兩段。"},
      {q:"What does Ms. Lim ask Mr. Tanaka to send?",o:["A product sample","A discount code","A service agreement","A list of clients"],a:2,ex:"倒數第二段請對方寄 standard service agreement（標準服務合約）給她。"}
+   ]},
+  {id:"p7-4",title:"徵才廣告 · 飯店櫃台",en:"Job advertisement · Hotel front desk",head:"",
+   body:`<div class="notice"><h4>Front Desk Assistant<br>Lindgren Hotel</h4>
+<p>The Lindgren Hotel, located two blocks from Central Station, is looking for a friendly and organized person to join our front desk team.</p>
+<p><b>Duties</b></p>
+<ul>
+<li>Check guests in and out</li>
+<li>Answer phone calls and e-mails</li>
+<li>Help guests arrange tours and transportation</li>
+</ul>
+<p><b>Requirements</b></p>
+<ul>
+<li>At least one year of experience in customer service</li>
+<li>Good spoken English (a second language is a plus)</li>
+<li>Willing to work some evenings and weekends</li>
+</ul>
+<p>We provide full training, so you do not need to have worked at a hotel before. We also offer a competitive salary, free meals during your shift, and discounts at all Lindgren hotels.</p>
+<p>To apply, submit your résumé through our Web site by January 15. Interviews will be held at the hotel during the last week of January.</p></div>`,
+   qs:[
+     {q:"What is NOT mentioned as a duty of the position?",o:["Answering e-mails","Helping guests book tours","Checking guests in","Preparing meals"],a:3,ex:"NOT 題要一個一個對。回 E-mail、安排行程、辦入住都列在 Duties 底下；meals 出現在福利那一段（free meals during your shift），是員工餐，不是工作內容。"},
+     {q:"What is required of applicants?",o:["Experience at a hotel","Experience in customer service","A university degree","A driver's license"],a:1,ex:"Requirements 第一項寫 At least one year of experience in customer service。後面也寫 you do not need to have worked at a hotel before，所以飯店經驗不是必要的。"},
+     {q:"What is indicated about the interviews?",o:["They will take place at the hotel.","They will be held online.","They include a written test.","They will start on January 15."],a:0,ex:"最後一句 Interviews will be held at the hotel。January 15 是投履歷的截止日，不是面試日。"}
+   ]},
+  {id:"p7-5",title:"報導 · 老車站變市場",en:"Article · A train station becomes a market",head:"",
+   body:`<div class="notice"><h4>Old Train Station to Become a Public Market</h4>
+<p>WESTBROOK (March 3)—After standing empty for almost ten years, Westbrook's old train station will soon be busy again. Last night, the city council voted to turn the building into an indoor public market. —[1]—</p>
+<p>The market will have space for about forty small shops selling fresh produce, baked goods, and handmade crafts. —[2]— "We want to keep the character of the building," said project manager Elena Ruiz. "The original clock and the wooden ticket windows will stay exactly where they are."</p>
+<p>Work on the station will start in May and is expected to take about a year. —[3]— Local business owners who would like to rent a space can apply on the city's Web site starting April 1. —[4]— Businesses based in Westbrook will be considered first.</p></div>`,
+   qs:[
+     {q:"What is the article mainly about?",o:["A new use for an old building","A change in train schedules","The history of a local shop","A plan to build a train line"],a:0,ex:"標題和第一段就是主旨：turn the building into an indoor public market，把舊車站改成市場，也就是老建築的新用途。"},
+     {q:"What does Ms. Ruiz say about the station?",o:["Its clock needs to be repaired.","It will be moved to another location.","Some original features will be kept.","Train tickets will be sold there again."],a:2,ex:"她說 The original clock and the wooden ticket windows will stay exactly where they are，原本的時鐘和售票窗口都會留下來。"},
+     {q:"What is indicated about the shop spaces?",o:["They have all been rented.","Local businesses will be given priority.","They can be rented starting in March.","They are all the same size."],a:1,ex:"最後一句 Businesses based in Westbrook will be considered first（先考慮本地商家），就是 be given priority。開放申請是 April 1，不是三月。"},
+     {q:"In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"During that time, the parking area next to the station will be closed.\"",o:["[1]","[2]","[3]","[4]"],a:2,keep:true,ex:"插入句的 During that time（那段期間）前面一定要先提到一段時間。[3] 的前一句說工程 take about a year，接得上，所以選 (C)。"}
+   ]},
+  {id:"p7-6",title:"公司備忘錄 · 新的報帳系統",en:"Memo · A new expense system",
+   head:"To: All Employees<br>From: Martin Schultz, Accounting<br>Date: February 10<br>Subject: Travel expenses",
+   body:`<p>Starting March 1, all travel expenses must be submitted through our new online system, ExpenseLink. We will no longer accept paper forms after that date.</p>
+<p>The new system is easy to use. Take a photo of each receipt with your phone, upload it, and select the type of expense. Once your manager approves the report, you will be paid within five business days. Under the current process, it often takes three weeks.</p>
+<p>Please note that the daily limit for meals will go up from $40 to $50. The limit for hotels will stay the same. If you expect a hotel to cost more than the limit, ask your manager for approval before you book.</p>
+<p>Short training sessions will be held in Conference Room B on February 23 and 25. You only need to attend one of them. If you cannot make either session, a video will be available on the company Web site.</p>`,
+   qs:[
+     {q:"Why did Mr. Schultz send the memo?",o:["To ask for missing receipts","To announce a new procedure","To invite staff on a trip","To explain a delay in payment"],a:1,ex:"第一句就是目的：三月一日起差旅費改用新的線上系統報帳，也就是宣布新的作業方式（procedure）。"},
+     {q:"What is indicated about meal expenses?",o:["They must be approved in advance.","They will no longer be paid.","The daily limit will increase.","They should be reported on paper."],a:2,ex:"the daily limit for meals will go up from $40 to $50，go up 就是 increase。要事先核准的是超過上限的飯店。"},
+     {q:"According to the memo, what is an advantage of the new system?",o:["Employees will be paid sooner.","Receipts will not be needed.","Managers will not have to approve reports.","Hotels can be booked automatically."],a:0,ex:"新系統 within five business days 就付款，現在要 three weeks，所以員工會更快拿到錢。收據還是要拍照上傳，主管也還是要核准。"},
+     {q:"The word \"make\" in the last paragraph is closest in meaning to",o:["create","earn","prepare","attend"],a:3,ex:"cannot make either session 的 make 是「趕得上、能出席」，等於 attend。同義字題要看句子裡的意思，不能只想到最常見的「製作」。"}
+   ]},
+  {id:"p7-7",title:"線上討論 · 型錄照片",en:"Online chat · Catalog photos",head:"",
+   body:`<div class="chat">
+<div class="msg me"><div class="who">Nora Blake<span>9:03 A.M.</span></div><p>Good morning, both of you. The printing company needs our spring catalog files by 5:00 P.M. today. Where are we?</p></div>
+<div class="msg"><div class="who">Tom Alvarez<span>9:05 A.M.</span></div><p>The text is finished. I sent it to you last night.</p></div>
+<div class="msg me"><div class="who">Nora Blake<span>9:06 A.M.</span></div><p>Got it, thanks. Jin, how about the photos?</p></div>
+<div class="msg"><div class="who">Jin Seo<span>9:08 A.M.</span></div><p>Almost done. I still need a picture of the blue garden chair. The sample arrived with a broken leg.</p></div>
+<div class="msg me"><div class="who">Nora Blake<span>9:10 A.M.</span></div><p>Can we get another one today?</p></div>
+<div class="msg"><div class="who">Jin Seo<span>9:11 A.M.</span></div><p>The warehouse has some, but nobody there can bring one over until tomorrow.</p></div>
+<div class="msg"><div class="who">Tom Alvarez<span>9:13 A.M.</span></div><p>My eleven o'clock meeting is right across the street from the warehouse.</p></div>
+<div class="msg"><div class="who">Jin Seo<span>9:14 A.M.</span></div><p>Really? That would save us! I'll call them now and ask them to have one ready.</p></div>
+<div class="msg me"><div class="who">Nora Blake<span>9:15 A.M.</span></div><p>Great. Jin, please send me the final photo by 3:00 so that I have time to check everything.</p></div>
+</div>`,
+   qs:[
+     {q:"What are the writers preparing?",o:["A store opening","A furniture design","A catalog","A delivery schedule"],a:2,ex:"第一則就說 The printing company needs our spring catalog files by 5:00 P.M. today，大家在趕春季型錄。"},
+     {q:"What problem does Mr. Seo mention?",o:["A sample is damaged.","A photo is too dark.","A file is missing.","A warehouse is closed."],a:0,ex:"The sample arrived with a broken leg，樣品椅送來時椅腳斷了。broken 換成 damaged。"},
+     {q:"At 9:13 A.M., what does Mr. Alvarez most likely mean when he writes, \"My eleven o'clock meeting is right across the street from the warehouse\"?",o:["He will be late for work.","He wants to change the meeting place.","He cannot help Mr. Seo today.","He can pick up a chair."],a:3,ex:"Jin 剛說倉庫的人明天才能送來，Tom 就說他十一點要去倉庫對面開會，意思是可以順路去拿。Jin 回 That would save us! 也證實了這一點。"},
+     {q:"What does Ms. Blake ask Mr. Seo to do by 3:00?",o:["Call the printing company","Send a photo","Finish the text","Visit the warehouse"],a:1,ex:"最後一則 Jin, please send me the final photo by 3:00。5:00 是印刷公司的期限，不要看錯時間。"}
+   ]},
+  {id:"p7-8",title:"訂單 · 辦公用品",en:"Order form · Office supplies",
+   head:"Cooper Office Supply<br>Order #30517<br>Order date: October 6<br>Expected delivery: October 9",
+   body:`<div class="tblw"><table class="tbl">
+<tr><th>Item</th><th class="n">Quantity</th><th class="n">Amount</th></tr>
+<tr><td>Copy paper (box)</td><td class="n">4</td><td class="n">$96.00</td></tr>
+<tr><td>Desk lamp</td><td class="n">2</td><td class="n">$58.00</td></tr>
+<tr><td>Whiteboard markers (pack)</td><td class="n">5</td><td class="n">$20.00</td></tr>
+<tr><td>Subtotal</td><td></td><td class="n">$174.00</td></tr>
+<tr><td>Delivery</td><td></td><td class="n">$0.00</td></tr>
+<tr><td>Member discount (10%)</td><td></td><td class="n">−$17.40</td></tr>
+<tr><td><b>Total</b></td><td></td><td class="n"><b>$156.60</b></td></tr>
+</table></div>
+<p>Delivery is free on orders over $150. Unopened items may be returned within 30 days. Desk lamps can be returned only if they are damaged.</p>`,
+   qs:[
+     {q:"What is suggested about the customer?",o:["The customer is a member.","The customer paid for delivery.","The customer ordered in a store.","The customer returned an item."],a:0,ex:"表格裡有 Member discount (10%)，會員才有的折扣。問 suggested 的是推論題，答案不會直接寫出來。"},
+     {q:"Why was delivery free?",o:["The customer had a coupon.","The items were picked up.","The order was over $150.","It was the customer's first order."],a:2,ex:"表格下面寫 Delivery is free on orders over $150，這張單的 Subtotal（小計）是 $174。"},
+     {q:"What is true about the desk lamps?",o:["They cost $58 each.","They cannot be returned if they are in good condition.","They are out of stock.","They will arrive in November."],a:1,ex:"Desk lamps can be returned only if they are damaged，有損壞才能退；反過來說，沒壞就不能退。$58 是兩盞的金額。"}
+   ]},
+  {id:"p7-9",title:"網頁 · 健身中心常見問題",en:"Web page · Fitness center FAQ",head:"",
+   body:`<div class="notice"><h4>Northside Fitness Center<br>Frequently Asked Questions</h4>
+<p><b>Can I stop my membership for a while?</b><br>Yes. Members can stop their membership for one to three months each year, for example because of travel or an injury. Fill out the form at the front desk at least one week before the start date. There is a fee of $5 per month during this time.</p>
+<p><b>Can I bring a guest?</b><br>Gold members can bring one guest for free on weekdays. On weekends, all guests must buy a day pass for $12.</p>
+<p><b>Do I need to sign up for classes?</b><br>Most classes are first come, first served, so there is no need to sign up. Swimming classes are the exception. They are limited to ten people, so please reserve a place through our app.</p>
+<p><b>What if I lose my card?</b><br>Bring a photo ID to the front desk, and we will print a new one while you wait. The first replacement is free.</p></div>`,
+   qs:[
+     {q:"What must members do if they want to stop their membership for a month?",o:["Talk to a manager","Show a doctor's note","Submit a form in advance","Pay a $12 fee"],a:2,ex:"Fill out the form at the front desk at least one week before the start date，提前一週交表單就是 submit a form in advance。費用是每月 $5，$12 是週末客人的單日票。"},
+     {q:"When can Gold members bring a guest for free?",o:["On any day","On Tuesdays","On Saturdays","On holidays only"],a:1,ex:"Gold members can bring one guest for free on weekdays。weekday 是週一到週五，選項裡只有 Tuesday 符合。"},
+     {q:"What is indicated about swimming classes?",o:["They cost extra.","They are held on weekends.","They are for beginners.","A reservation is needed."],a:3,ex:"Swimming classes are the exception（例外）：大部分的課先到先上，游泳課要 reserve a place，也就是先預約。"}
+   ]},
+  {id:"p7-10",title:"E-mail · 航空公司回覆行李問題",en:"E-mail · A reply from an airline",
+   head:"To: Karen Hughes<br>From: Daniel Osei, Bluebird Airlines Customer Care<br>Date: August 21<br>Subject: Your recent flight",
+   body:`<p>Dear Ms. Hughes,</p>
+<p>Thank you for your e-mail of August 18. I am sorry to hear that your suitcase did not arrive with you in Vancouver. We understand how frustrating this must have been, especially because you were there for a wedding.</p>
+<p>Our records show that your bag was put on a later flight by mistake and was delivered to your hotel two days after you arrived. To help cover the cost of the clothes you had to buy, we will pay you up to $200. Please reply to this e-mail with copies of your receipts by September 15.</p>
+<p>In addition, we have added a $75 travel voucher to your Bluebird account. You can use it on any flight within the next twelve months. It cannot be exchanged for cash.</p>
+<p>We hope to have the chance to serve you better in the future.</p>
+<p>Sincerely,<br>Daniel Osei</p>`,
+   qs:[
+     {q:"Why did Mr. Osei write to Ms. Hughes?",o:["To confirm a hotel reservation","To respond to a complaint","To advertise a new flight","To invite her to a wedding"],a:1,ex:"Thank you for your e-mail of August 18，接著為行李沒到道歉，所以是在回覆客訴。wedding 是她去溫哥華的原因。"},
+     {q:"The word \"cover\" in the second paragraph is closest in meaning to",o:["pay for","hide","report on","protect"],a:0,ex:"cover the cost 是「負擔費用」，等於 pay for。cover 也有遮住、報導的意思，要看後面接什麼。"},
+     {q:"What is Ms. Hughes asked to send?",o:["A photo of her suitcase","A travel voucher","Her account number","Copies of her receipts"],a:3,ex:"Please reply to this e-mail with copies of your receipts，把買衣服的收據影本寄回去。"},
+     {q:"What is true about the voucher?",o:["It can be exchanged for cash.","It is worth $200.","It is good for one year.","It must be used by September 15."],a:2,ex:"within the next twelve months 就是一年內有效，good for one year。$200 是衣服的補償上限，September 15 是寄收據的期限。"}
+   ]},
+  {id:"p7-11",title:"雙篇 · 晚間講座和 E-mail",en:"Two texts · Evening talks and an e-mail",
+   docs:[
+     {t:"Notice",head:"",body:`<div class="notice"><h4>Bayview Business Association<br>Spring Evening Talks</h4>
+<div class="tblw"><table class="tbl">
+<tr><th>Date</th><th>Topic</th><th>Speaker</th></tr>
+<tr><td>April 6</td><td>Writing a Business Plan</td><td>Paula Keller</td></tr>
+<tr><td>April 13</td><td>Advertising Online</td><td>Derek Cho</td></tr>
+<tr><td>April 20</td><td>Hiring Your First Employee</td><td>Sunita Rao</td></tr>
+<tr><td>April 27</td><td>Taxes Made Simple</td><td>Howard Becker</td></tr>
+</table></div>
+<p>All talks begin at 7:00 P.M. in Room 3 of the Bayview Library. Tickets are $15 for one talk or $45 for all four. Association members receive 20 percent off. Please register by April 1.</p></div>`},
+     {t:"E-mail",head:"To: Bayview Business Association<br>From: Nina Petrov<br>Date: March 26<br>Subject: Spring talks",body:`<p>Hello,</p>
+<p>I own a small flower shop on Harbor Street, and I joined your association in January. I would like to register for all four of the spring talks.</p>
+<p>Unfortunately, I will be out of town on April 13. Will that talk be recorded? If not, may I send my sister in my place? She helps me with my Web site.</p>
+<p>I am especially looking forward to Ms. Rao's talk. My shop has become very busy, and I can no longer do everything by myself.</p>
+<p>Could you also tell me whether there is parking near the library? I will be driving there straight from work.</p>
+<p>Thank you,<br>Nina Petrov</p>`}
+   ],
+   qs:[
+     {q:"What is indicated about the talks?",o:["They are free for members.","They take place at a bank.","They are held in the evening.","They last two hours."],a:2,ex:"公告寫 All talks begin at 7:00 P.M.，標題也是 Evening Talks。會員是打八折，不是免費。"},
+     {q:"How much will Ms. Petrov most likely pay?",o:["$15","$36","$45","$60"],a:1,keep:true,ex:"跨篇題：E-mail 說她一月加入協會（是會員），而且四場都要聽；公告說四場 $45、會員 20 percent off，45 × 0.8 = $36。"},
+     {q:"What topic will be discussed while Ms. Petrov is out of town?",o:["Business plans","Hiring","Taxes","Advertising"],a:3,ex:"E-mail 說 April 13 不在，對照公告的表格，April 13 是 Advertising Online。"},
+     {q:"Why is Ms. Petrov looking forward to Ms. Rao's talk?",o:["She may need to hire someone.","She wants to write a business plan.","She has a question about taxes.","She is opening a second shop."],a:0,ex:"表格裡 Ms. Rao 講的是 Hiring Your First Employee。E-mail 說店裡很忙，I can no longer do everything by myself，所以她可能需要請人。"},
+     {q:"What does Ms. Petrov ask about?",o:["A refund","Parking","Food","Public transportation"],a:1,ex:"Could you also tell me whether there is parking near the library? 她下班會直接開車過去，不是搭車。"}
+   ]},
+  {id:"p7-12",title:"雙篇 · 租屋資訊和 E-mail",en:"Two texts · An apartment listing and an e-mail",
+   docs:[
+     {t:"Web page",head:"",body:`<div class="notice"><h4>Maple Court Apartments</h4>
+<div class="tblw"><table class="tbl">
+<tr><th>Unit</th><th>Size</th><th class="n">Rent per month</th><th>Available</th></tr>
+<tr><td>2A</td><td>One bedroom</td><td class="n">$900</td><td>Now</td></tr>
+<tr><td>3C</td><td>Two bedrooms</td><td class="n">$1,250</td><td>June 1</td></tr>
+<tr><td>4B</td><td>Two bedrooms</td><td class="n">$1,300</td><td>July 1</td></tr>
+<tr><td>5D</td><td>Three bedrooms</td><td class="n">$1,600</td><td>Now</td></tr>
+</table></div>
+<p>Rent includes water and Internet service. Electricity is paid separately. All units have a balcony except those on the second floor. Pets are allowed on the first three floors only. To see a unit, please contact the building manager, Ray Dunn.</p></div>`},
+     {t:"E-mail",head:"To: Ray Dunn<br>From: Olivia Chang<br>Date: May 4<br>Subject: Visiting an apartment",body:`<p>Dear Mr. Dunn,</p>
+<p>I saw your listing online and would like to visit one of your apartments. I will start a new job in the city on June 8, so I need a place that is ready before then. My brother will be living with me, so we need two bedrooms. We also have a small dog, and I was glad to see that you allow pets.</p>
+<p>I will be in town this Thursday and Friday for meetings at my new office. Could I see the apartment on Friday after 4:00 P.M.? If that is not convenient, I could also come on Saturday morning. My train home leaves at noon.</p>
+<p>I have one more question. Is there a laundry room in the building? The listing does not mention one.</p>
+<p>Thank you,<br>Olivia Chang</p>`}
+   ],
+   qs:[
+     {q:"What is included in the rent?",o:["Electricity","Parking","Furniture","Internet service"],a:3,ex:"Rent includes water and Internet service。電費要另外付（paid separately）。"},
+     {q:"What is true about Unit 2A?",o:["It has a balcony.","It is available now.","It has two bedrooms.","Pets are not allowed in it."],a:1,ex:"表格 2A 的 Available 寫 Now。二樓沒有陽台（except those on the second floor），一到三樓可以養寵物，所以 (A)、(D) 都不對。"},
+     {q:"Why is Ms. Chang moving to the city?",o:["To start a new job","To be closer to her family","To attend a school","To pay less rent"],a:0,ex:"I will start a new job in the city on June 8。弟弟是跟她一起住，不是搬去找家人。"},
+     {q:"Which apartment will Ms. Chang most likely visit?",o:["Unit 2A","Unit 3C","Unit 4B","Unit 5D"],a:1,keep:true,ex:"跨篇題把條件一個一個對：要兩房（剩 3C、4B），六月八日前能住（4B 要等七月一日），還要能養狗（三樓以下），所以是 3C。"},
+     {q:"What does Ms. Chang want to know?",o:["How to get to the building","When the rent is due","Whether there is a laundry room","Whether dogs are allowed"],a:2,ex:"最後問 Is there a laundry room in the building? 能不能養狗她已經從網頁看到了（I was glad to see that you allow pets）。"}
+   ]},
+  {id:"p7-13",title:"三篇 · 農場團體參觀",en:"Three texts · A group visit to a farm",
+   docs:[
+     {t:"Web page",head:"",body:`<div class="notice"><h4>Green Valley Farm: Group Visits</h4>
+<p>Bring your team to the farm! We have three programs for groups of ten or more.</p>
+<div class="tblw"><table class="tbl">
+<tr><th>Program</th><th>Length</th><th class="n">Price per person</th></tr>
+<tr><td>Farm Walk</td><td>2 hours</td><td class="n">$12</td></tr>
+<tr><td>Farm Lunch</td><td>3 hours</td><td class="n">$25</td></tr>
+<tr><td>Farm Kitchen</td><td>4 hours</td><td class="n">$40</td></tr>
+</table></div>
+<p>Farm Walk is a guided tour of our animals and gardens. Farm Lunch adds a meal made with our own vegetables. In Farm Kitchen, you tour the farm and then cook your own lunch with our chef.</p>
+<p>Programs are offered from Tuesday to Sunday. Please book at least two weeks ahead. Groups of 30 or more receive a free box of fruit to take home.</p></div>`},
+     {t:"E-mail",head:"To: Green Valley Farm<br>From: Grace Miller, Halden Software<br>Date: September 2<br>Subject: Visit on September 25",body:`<p>Hello,</p>
+<p>I am planning a day out for my department on Friday, September 25. There will be 32 of us. We would like to cook together, so we are interested in the four-hour program.</p>
+<p>Two people in our group do not eat meat. Will that be a problem? Also, our bus should arrive at about 9:30 A.M. Could we start at 10:00?</p>
+<p>Best regards,<br>Grace Miller</p>`},
+     {t:"Online review",head:"Posted by Grace Miller on September 28",body:`<p>Our group had a wonderful day at Green Valley Farm. Chef Lucas was patient and funny, even with those of us who had never cooked before. The soup we made was better than anything in our company cafeteria! The staff also prepared a special dish for our two vegetarians.</p>
+<p>The only problem was the parking area. It was small and muddy, and our bus driver had trouble turning around. Still, we will definitely be back next year.</p>`}
+   ],
+   qs:[
+     {q:"How much did each person in Ms. Miller's group most likely pay?",o:["$12","$25","$32","$40"],a:3,keep:true,ex:"跨篇題：E-mail 說想要 the four-hour program，網頁表格裡四小時的是 Farm Kitchen，每人 $40。32 是人數，不是價錢。"},
+     {q:"What did Ms. Miller's group most likely receive?",o:["A box of fruit","A cookbook","A discount","A free lunch"],a:0,ex:"跨篇題：E-mail 說 There will be 32 of us，網頁說 Groups of 30 or more receive a free box of fruit。"},
+     {q:"What does Ms. Miller ask about in the e-mail?",o:["The cost of a bus","The starting time","The weather","The number of animals"],a:1,ex:"Could we start at 10:00? 她在問能不能十點開始。"},
+     {q:"Who is Lucas?",o:["A bus driver","A coworker of Ms. Miller's","A cooking instructor","A vegetable farmer"],a:2,ex:"評論寫 Chef Lucas was patient and funny, even with those of us who had never cooked before，他是帶大家做菜的主廚。"},
+     {q:"What did Ms. Miller NOT like about the visit?",o:["The food","The price","The staff","The parking area"],a:3,ex:"The only problem was the parking area，停車場又小又泥濘。食物和工作人員她都稱讚了，價錢沒有提到。"}
+   ]},
+  {id:"p7-14",title:"三篇 · 辦公室搬家",en:"Three texts · An office move",
+   docs:[
+     {t:"Memo",head:"To: All Staff<br>From: Judith Stein, Office Manager<br>Date: November 2<br>Subject: Our move to Pine Street",body:`<p>We will move to our new office at 48 Pine Street at the end of this month. Each department has its own moving day, so please check the schedule.</p>
+<p>On the day before your move, pack everything on your desk in the boxes we give you, and write your name on each box. Do not pack your computer. A technician will move it for you. Please work from home on your moving day.</p>
+<p>On your first day at Pine Street, stop by the front desk to pick up your new building pass.</p>`},
+     {t:"Schedule",head:"",body:`<div class="tblw"><table class="tbl">
+<tr><th>Date</th><th>Department</th><th class="n">New floor</th></tr>
+<tr><td>Monday, November 23</td><td>Accounting</td><td class="n">2</td></tr>
+<tr><td>Tuesday, November 24</td><td>Sales</td><td class="n">3</td></tr>
+<tr><td>Wednesday, November 25</td><td>Design</td><td class="n">3</td></tr>
+<tr><td>Thursday, November 26</td><td>Human Resources</td><td class="n">4</td></tr>
+</table></div>`},
+     {t:"E-mail",head:"To: Judith Stein<br>From: Felix Brandt<br>Date: November 16<br>Subject: Moving day",body:`<p>Hi Judith,</p>
+<p>I have a question about the schedule. My team is supposed to move on November 24, but we have an important client visiting that day, and it is not a meeting we can hold from home. Could we trade days with the Design team? I spoke with their manager, Yuki, and she is fine with it.</p>
+<p>Also, two people on my team have not received any boxes yet. Could you send us ten more?</p>
+<p>Thanks,<br>Felix</p>`}
+   ],
+   qs:[
+     {q:"What are staff members told NOT to pack?",o:["Their books","Their computers","Their lamps","Their cups"],a:1,ex:"Do not pack your computer. A technician will move it for you，電腦由技術人員搬。"},
+     {q:"What are staff members asked to do on their moving day?",o:["Work from home","Arrive early","Carry their own boxes","Meet with a client"],a:0,ex:"Please work from home on your moving day，搬家當天在家工作。"},
+     {q:"In which department does Mr. Brandt work?",o:["Accounting","Design","Human Resources","Sales"],a:3,ex:"跨篇題：E-mail 說 My team is supposed to move on November 24，表格裡 November 24 是 Sales。"},
+     {q:"If Mr. Brandt's request is approved, when will his team move?",o:["On November 23","On November 24","On November 25","On November 26"],a:2,keep:true,ex:"他想跟 Design 換日子（trade days），表格裡 Design 是 November 25。"},
+     {q:"What does Mr. Brandt ask Ms. Stein to send?",o:["A new schedule","A building pass","More boxes","A client list"],a:2,ex:"Could you send us ten more? 前一句在講還沒拿到 boxes，所以是再要十個箱子。"}
    ]}
 ];
 
@@ -1336,17 +2343,20 @@ const L = "ABCD";
 const ITEMS = {};
 const P2I = P2.map(x => ({...x, part:2}));
 const P5I = P5.map(x => ({...x, part:5}));
-const P6I = [], P7I = [];
+const P3I = [], P4I = [], P6I = [], P7I = [];
+P3.forEach(p => p.qs.forEach((q,k) => P3I.push({...q, id:`${p.id}-${k+1}`, part:3, passage:p, qi:k+1})));
+P4.forEach(p => p.qs.forEach((q,k) => P4I.push({...q, id:`${p.id}-${k+1}`, part:4, passage:p, qi:k+1})));
 P6.forEach(p => p.qs.forEach((q,k) => P6I.push({...q, id:`${p.id}-${k+1}`, part:6, passage:p, blank:k+1})));
 P7.forEach(p => p.qs.forEach((q,k) => P7I.push({...q, id:`${p.id}-${k+1}`, part:7, passage:p, qi:k+1})));
-[...P2I, ...P5I, ...P6I, ...P7I].forEach(it => ITEMS[it.id] = it);
+[...P2I, ...P3I, ...P4I, ...P5I, ...P6I, ...P7I].forEach(it => ITEMS[it.id] = it);
 
 /* ---------------- Storage (this browser only, optional) ---------------- */
 const KEY = "toeic-review-v1";
 function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
-/* parts: totals per Part {n answered, c correct, ts seconds, tn answers timed}; srs: 生字本 review schedule; rate: Part 2 speech speed */
-const store = Object.assign({wrong:[], answered:0, correct:0, checks:{}, timed:false, mywords:{}, exam:"", parts:{}, srs:{}, rate:"normal"}, load());
+/* parts: totals per Part {n answered, c correct, ts seconds, tn answers timed}; srs: 生字本 review schedule; rate: speech speed;
+   seen: how many times each conversation, talk or Part 7 set has been practiced, so a round starts with the least practiced ones */
+const store = Object.assign({wrong:[], answered:0, correct:0, checks:{}, timed:false, mywords:{}, exam:"", parts:{}, srs:{}, rate:"normal", seen:{}}, load());
 
 /* ---------------- Interface language and appearance ----------------
    Only the interface switches language; explanations, translations and word meanings stay in Chinese. */
@@ -1389,52 +2399,132 @@ function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt
 function shuffle(a){ a = a.slice(); for (let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
 function pickOne(a){ return a[Math.floor(Math.random()*a.length)]; }
 const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const ICON_STOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>';
 const ICON_SPEAK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 
-/* ---------------- Speech (Part 2 + vocab) ---------------- */
-const tts = { ok: ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window), voices: [] };
+/* ---------------- Speech (Parts 2–4 + words) ---------------- */
+const tts = { ok: ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window), voices: [], u: null };
 function loadVoices(){ try { tts.voices = speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang)); } catch(e){} }
 if (tts.ok){ loadVoices(); try { speechSynthesis.addEventListener("voiceschanged", loadVoices); } catch(e){ speechSynthesis.onvoiceschanged = loadVoices; } }
-function voicePair(){
-  const us = tts.voices.filter(v => /en[-_]US/i.test(v.lang));
-  const pool = us.length ? us : tts.voices;
-  const other = tts.voices.filter(v => !/en[-_]US/i.test(v.lang));
-  return [pool[0] || null, other[0] || pool[1] || pool[0] || null];
+
+/* Apple devices list joke and robot voices (Bells, Zarvox, Grandma…) ahead of the real ones, and no browser says
+   whether a voice is a man's or a woman's. So known voices with the accents of the test (US, UK, Canada, Australia)
+   are picked by name, and pitch tells speakers apart when the device has too few of them. */
+const JOKE_VOICE = /^(?:albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|eddy|flo|fred|good news|grandma|grandpa|hysterical|jester|junior|kathy|organ|pipe organ|princess|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox)\b/i;
+const F_VOICE = /\b(?:female|samantha|ava|allison|susan|nicky|zoe|joelle|noelle|karen|serena|kate|martha|stephanie|catherine|matilda|aria|jenny|michelle|emma|sonia|libby|hazel|zira|natasha|clara|linda|heather)\b|google us english/i;
+const M_VOICE = /\b(?:male|daniel|aaron|alex|tom|evan|nathan|arthur|oliver|jamie|lee|gordon|guy|david|mark|christopher|eric|roger|steffan|andrew|brian|ryan|thomas|george|william|james|liam|richard)\b/i;
+const FINE_VOICE = /natural|premium|enhanced|增強|優質|高音質/i;
+function voicePool(){
+  if (!tts.voices.length) loadVoices();
+  const real = tts.voices.filter(v => !JOKE_VOICE.test(v.name));
+  const rank = v => (FINE_VOICE.test(v.name) ? 0 : 2) + (/en[-_]US/i.test(v.lang) ? 0 : 1);
+  const any = (real.length ? real : tts.voices).map((v, i) => [rank(v), i, v]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+  const f = any.filter(v => F_VOICE.test(v.name));
+  return {f, m: any.filter(v => !f.includes(v) && M_VOICE.test(v.name)), any};
 }
-let speakToken = 0;
-function setSpeaking(on){ const b = document.getElementById("playbtn"); if (b){ b.classList.toggle("on", on); b.innerHTML = ICON_PLAY + " " + (on ? tx("播放中…點我重播", "Playing… tap to replay") : tx("播放題目", "Play")); } }
-function speakSeq(parts){
+/* The k-th woman (f) or man (m) in a conversation. `turn` moves through the best voices, so sets do not all sound alike */
+function voiceFor(sex, k, pool, turn){
+  const own = pool[sex], fine = own.filter(v => FINE_VOICE.test(v.name)), top = (fine.length ? fine : own).slice(0, 3);
+  if (k < top.length) return {voice: top[(k + (turn || 0)) % top.length], pitch:1};
+  if (own[k]) return {voice: own[k], pitch:1};
+  if (own.length) return {voice: own[0], pitch: sex === "f" ? 1.25 : 0.8};
+  return {voice: pool.any[0] || null, pitch: sex === "f" ? (k ? 1.35 : 1.15) : (k ? 0.55 : 0.7)};
+}
+
+/* Where a sentence ends: . ? ! before a space, but not after Mr. or 10 A.M. */
+function sentEnd(t, k){
+  return /[.?!]/.test(t[k]) && (k + 1 >= t.length || /\s/.test(t[k+1])) && !/(?:\b(?:Mr|Ms|Mrs|Dr|St)|[AP]\.M)\.$/.test(t.slice(Math.max(0, k-4), k+1));
+}
+function sentences(t){
+  const out = [];
+  let a = 0;
+  for (let k = 0; k < t.length; k++) if (sentEnd(t, k)){ out.push(t.slice(a, k + 1).trim()); a = k + 1; }
+  if (t.slice(a).trim()) out.push(t.slice(a).trim());
+  return out;
+}
+
+const RATE = {normal:0.92, slow:0.75};
+let speakToken = 0, speaking = false, spoken = 0;   // spoken: share of the conversation read so far, 0 to 1
+function playLabel(){
+  if (quiz && isSet(quiz.items[quiz.idx])) return speaking ? ICON_STOP + " " + tx("停止", "Stop") : ICON_PLAY + " " + (quiz.answers[quiz.items[quiz.idx].id] ? tx("再聽一次", "Listen again") : tx("播放", "Play"));
+  return ICON_PLAY + " " + (speaking ? tx("播放中…點我重播", "Playing… tap to replay") : tx("播放題目", "Play"));
+}
+/* A conversation runs longer than the 30 seconds after which many phones switch the screen off, and that stops the voice */
+let awake = null;
+function keepAwake(on){
+  if (awake){ awake.then(l => l && l.release()).catch(() => {}); awake = null; }
+  if (on && navigator.wakeLock) awake = navigator.wakeLock.request("screen").catch(() => null);
+}
+function setSpeaking(on){
+  speaking = on;
+  keepAwake(on);
+  document.querySelectorAll('[data-act="play"]').forEach(b => { b.classList.toggle("on", on); b.innerHTML = playLabel(); });
+  if (!on) setSpoken(0);
+}
+function setSpoken(x){ spoken = x; const b = document.getElementById("spoken"); if (b) b.style.width = x * 100 + "%"; }
+/* Read parts one after another. quiet: a single word or line, which leaves the play button alone */
+function speakSeq(parts, quiet){
   if (!tts.ok) return;
-  try { speechSynthesis.cancel(); } catch(e){}
-  const token = ++speakToken;
+  const busy = speechSynthesis.speaking || speechSynthesis.pending;
+  stopSpeech();
+  const token = speakToken;
   let i = 0;
   const step = () => {
     if (token !== speakToken) return;
-    if (i >= parts.length){ setSpeaking(false); return; }
+    if (i >= parts.length){ if (!quiet) setSpeaking(false); return; }
+    if (!quiet) setSpoken(i / parts.length);
     const p = parts[i++];
     try {
-      const u = new SpeechSynthesisUtterance(p.text);
+      const u = tts.u = new SpeechSynthesisUtterance(p.text);   // kept in tts.u: some browsers drop an utterance nobody holds, and onend never fires
       u.lang = p.voice ? p.voice.lang : "en-US";
       if (p.voice) u.voice = p.voice;
-      u.rate = p.rate || 0.92;
+      u.pitch = p.pitch || 1;
+      u.rate = p.rate || RATE[store.rate] || RATE.normal;
       u.onend = () => setTimeout(step, p.gap || 300);
       u.onerror = () => { if (token === speakToken) setTimeout(step, 100); };
       speechSynthesis.speak(u);
-    } catch(e){ setSpeaking(false); }
+    } catch(e){ if (!quiet) setSpeaking(false); }
   };
-  setSpeaking(true);
-  step();
+  if (!quiet) setSpeaking(true);
+  if (busy) setTimeout(step, 80); else step();   // let the browser finish cancelling before the next voice starts
 }
-function stopSpeech(){ speakToken++; if (tts.ok){ try { speechSynthesis.cancel(); } catch(e){} } }
-const RATE = {normal:0.92, slow:0.75};
+function stopSpeech(){
+  speakToken++;
+  if (tts.ok){ try { speechSynthesis.cancel(); } catch(e){} }
+  if (speaking) setSpeaking(false);
+}
 function playItem(it){
-  const r = RATE[store.rate] || RATE.normal;
-  const [v1, v2] = voicePair();
-  const parts = [{text:it.q, voice:v1, gap:1000, rate:r}];
-  it.o.forEach((o,i) => { parts.push({text:L[i], voice:v2, gap:250, rate:r}); parts.push({text:o, voice:v2, gap:800, rate:r}); });
+  const pool = voicePool(), q = voiceFor("f", 0, pool), r = voiceFor("m", 0, pool);
+  const parts = [{text:it.q, ...q, gap:1000}];
+  it.o.forEach((o,i) => { parts.push({text:L[i], ...r, gap:250}); parts.push({text:o, ...r, gap:800}); });
   speakSeq(parts);
 }
-
+/* Parts 3 and 4: the direction line, then every speaker in a voice of their own */
+function castOf(p, pool){
+  const n = {f:0, m:0}, turn = [...P3, ...P4].indexOf(p), out = {};
+  Object.keys(p.cast).forEach(w => { const sex = p.cast[w]; out[w] = voiceFor(sex, n[sex]++, pool, turn); });
+  return out;
+}
+/* Phone numbers digit by digit, room 204 as "two oh four" */
+const sayable = s => s.replace(/\b(\d{3})-(\d{4})\b/g, (m, a, b) => a.split("").join(" ") + ", " + b.split("").join(" ")).replace(/\b([1-9])0([1-9])\b/g, "$1 oh $2");
+function lineParts(p, i, who){
+  const [w, en] = p.lines[i], ss = sentences(en);
+  return ss.map((s, k) => ({text:sayable(s), ...who[w], gap: k < ss.length - 1 ? 150 : 400}));
+}
+function directionOf(p, a, b){ return (b > a ? `Questions ${a} through ${b} refer` : `Question ${a} refers`) + ` to the following ${p.kind}.`; }
+function playSet(){
+  const n = setOf(quiz.idx).length, p = quiz.items[quiz.idx].passage, pool = voicePool(), who = castOf(p, pool);
+  const parts = [{text:directionOf(p, quiz.idx + 1, quiz.idx + n), ...voiceFor(p.cast[p.lines[0][0]] === "m" ? "f" : "m", 0, pool), gap:900}];
+  p.lines.forEach((_, i) => parts.push(...lineParts(p, i, who)));
+  speakSeq(parts);
+}
+function togglePlay(){
+  const it = quiz.items[quiz.idx];
+  if (!isSet(it)) playItem(it);
+  else if (speaking) stopSpeech();
+  else playSet();
+}
+function playLine(i){ const p = quiz.items[quiz.idx].passage; speakSeq(lineParts(p, i, castOf(p, voicePool())), true); }
 /* ---------------- Word lookup: wrap words, show the explanation ---------------- */
 const POS_ZH = {"n.":"名詞","v.":"動詞","adj.":"形容詞","adv.":"副詞","prep.":"介系詞","conj.":"連接詞","pron.":"代名詞","det.":"限定詞","aux.":"助動詞","art.":"冠詞","num.":"數詞","int.":"感嘆詞","phr.":"片語","abbr.":"縮寫"};
 const POS_EN = {"n.":"noun","v.":"verb","adj.":"adjective","adv.":"adverb","prep.":"preposition","conj.":"conjunction","pron.":"pronoun","det.":"determiner","aux.":"auxiliary","art.":"article","num.":"number","int.":"interjection","phr.":"phrase","abbr.":"abbreviation"};
@@ -1494,7 +2584,7 @@ function wordify(roots){
 }
 /* The sentence a word was found in, kept with the word in the 生字本 */
 function contextOf(el){
-  const block = el.closest(".prompt, .otext, .transcript, .fex, p, li, h4");
+  const block = el.closest(".prompt, .otext, .transcript, .fex, p, li, h4, td, th");
   if (!block) return "";
   let txt = "", at = -1;
   (function walk(n){
@@ -1506,10 +2596,9 @@ function contextOf(el){
     }
   })(block);
   if (at < 0) at = 0;
-  const isEnd = k => /[.?!]/.test(txt[k]) && (k + 1 >= txt.length || /\s/.test(txt[k+1])) && !/(?:\b(?:Mr|Ms|Mrs|Dr|St)|[AP]\.M)\.$/.test(txt.slice(Math.max(0, k-4), k+1));
   let a = 0, b = txt.length;
-  for (let k = at - 1; k >= 0; k--) if (isEnd(k)){ a = k + 1; break; }
-  for (let k = at; k < txt.length; k++) if (isEnd(k)){ b = k + 1; break; }
+  for (let k = at - 1; k >= 0; k--) if (sentEnd(txt, k)){ a = k + 1; break; }
+  for (let k = at; k < txt.length; k++) if (sentEnd(txt, k)){ b = k + 1; break; }
   return txt.slice(a, b).replace(/\s+/g, " ").trim().slice(0, 240);
 }
 
@@ -1517,14 +2606,7 @@ let pop = null, cur = null;
 const wideMQ = window.matchMedia ? window.matchMedia("(min-width:640px)") : {matches:true};
 function sayWord(text){
   if (!tts.ok) return;
-  stopSpeech(); setSpeaking(false);
-  try {
-    const u = new SpeechSynthesisUtterance(text), v = voicePair()[0];
-    u.lang = v ? v.lang : "en-US";
-    if (v) u.voice = v;
-    u.rate = 0.85;
-    speechSynthesis.speak(u);
-  } catch(e){}
+  speakSeq([{text, ...voiceFor("f", 0, voicePool()), rate:0.85}], true);
 }
 function openWord(el){
   const ph = el.closest(".ph");
@@ -1609,7 +2691,8 @@ function onPopClick(ev){
 window.dictMissing = function(){
   const t = [];
   P5.forEach(x => t.push(x.q, ...x.o)); P2.forEach(x => t.push(x.q, ...x.o));
-  [...P6, ...P7].forEach(p => { t.push(p.head, p.body); p.qs.forEach(q => t.push(q.q || "", ...q.o)); });
+  [...P3, ...P4].forEach(p => { p.lines.forEach(l => t.push(l[1])); if (p.gfx) t.push(p.gfx.t, ...p.gfx.rows.flat()); p.qs.forEach(q => t.push(q.q, ...q.o)); });
+  [...P6, ...P7].forEach(p => { (p.docs || [p]).forEach(d => t.push(d.head, d.body)); p.qs.forEach(q => t.push(q.q || "", ...q.o)); });
   VOCAB.forEach(v => t.push(v[3]));
   const miss = new Set();
   t.forEach(s => (String(s).replace(/<[^>]+>/g, " ").match(new RegExp(WORD_RE.source, "g")) || []).forEach(w => { if (lookupKey(w) === "") miss.add(w); }));
@@ -1628,6 +2711,8 @@ function titleOf(mode){
   const t = {
     mock: tx("迷你模考", "Mini mock test"),
     p2: tx("PART 2 應答問題", "PART 2 Question–Response"),
+    p3: tx("PART 3 簡短對話", "PART 3 Conversations"),
+    p4: tx("PART 4 簡短獨白", "PART 4 Talks"),
     p5: tx("PART 5 句子填空", "PART 5 Incomplete Sentences"),
     p6: tx("PART 6 段落填空", "PART 6 Text Completion"),
     p7: tx("PART 7 閱讀理解", "PART 7 Reading Comprehension"),
@@ -1636,26 +2721,33 @@ function titleOf(mode){
   };
   return t[mode] || tx("練習", "Practice");
 }
-/* Passage titles are written in Chinese in the bank; these are their English names */
+/* Passage titles are written in Chinese in the bank; their English names are in `en`, or here for the first five */
 const PTITLE_EN = {"p6-1":"E-mail · North parking lot closure", "p6-2":"Letter · Item out of stock", "p7-1":"Text message chain", "p7-2":"Notice · Library workshops", "p7-3":"E-mail · Scheduling a meeting"};
-function ptitle(p){ return lang === "en" && PTITLE_EN[p.id] ? PTITLE_EN[p.id] : p.title; }
+function ptitle(p){ return lang === "en" ? p.en || PTITLE_EN[p.id] || p.title : p.title; }
 
+/* Parts 3 and 4 are answered a set at a time: every question of one conversation or talk on one page */
+const isSet = it => !!it && (it.part === 3 || it.part === 4);
+function setOf(i){ const p = quiz.items[i].passage, out = []; while (quiz.items[i] && quiz.items[i].passage === p) out.push(quiz.items[i++]); return out; }
+
+/* n sets, the least practiced ones first, in random order */
+function fresh(list, n){ return shuffle(shuffle(list).sort((a, b) => (store.seen[a.id] || 0) - (store.seen[b.id] || 0)).slice(0, n)); }
+const MOCK_N = 22;   // 4 + 3 + 3 + 5 + 4 + 3, in the order of the test
 function build(mode){
+  const of = (items, sets) => sets.flatMap(p => items.filter(i => i.passage === p));
   switch(mode){
     case "p2": return shuffle(P2I).slice(0,10);
+    case "p3": return of(P3I, fresh(P3, 3));
+    case "p4": return of(P4I, fresh(P4, 3));
     case "p5": return shuffle(P5I).slice(0,10);
-    case "p6": return shuffle(P6).flatMap(p => P6I.filter(i => i.passage === p));
-    case "p7": return shuffle(P7).flatMap(p => P7I.filter(i => i.passage === p));
-    case "mock": {
-      const p6 = pickOne(P6), p7 = pickOne(P7);
-      return [...shuffle(P2I).slice(0,4), ...shuffle(P5I).slice(0,6), ...P6I.filter(i => i.passage === p6), ...P7I.filter(i => i.passage === p7)];
-    }
-    case "wrong": return store.wrong.map(id => ITEMS[id]).filter(Boolean).sort((a,b) => a.part - b.part || a.id.localeCompare(b.id));
+    case "p6": return of(P6I, shuffle(P6));
+    case "p7": return of(P7I, [...fresh(P7.filter(p => !p.docs), 2), ...fresh(P7.filter(p => p.docs), 1)]);
+    case "mock": return [...shuffle(P2I).slice(0,4), ...of(P3I, fresh(P3, 1)), ...of(P4I, fresh(P4, 1)), ...shuffle(P5I).slice(0,5),
+      ...of(P6I, [pickOne(P6)]), ...of(P7I, fresh(P7.filter(p => !p.docs && p.qs.length === 3), 1))];
+    case "wrong": return store.wrong.map(id => ITEMS[id]).filter(Boolean).sort((a,b) => a.part - b.part || a.id.localeCompare(b.id, "en", {numeric:true}));
   }
   return [];
 }
-
-/* Every round shows the options in a new order, because the bank's own key is lopsided (D is never right).
+/* Every round shows the options in a new order, because the answers in the bank itself are not spread evenly.
    Explanations name options as (A), so those letters move along. keep:true holds options that read in order, like One / Two / Three. */
 function mixOptions(it){
   if (it.keep) return it;
@@ -1668,7 +2760,7 @@ function startQuiz(mode, items){
   items = items || build(mode);
   if (!items.length) return;
   stopTimer(); stopSpeech();
-  quiz = {mode, items: items.map(mixOptions), idx:0, answers:{}, showScript:!tts.ok, deadline:0, t0:0};
+  quiz = {mode, items: items.map(mixOptions), idx:0, answers:{}, picks:{}, showScript:!tts.ok, deadline:0, t0:0};
   view = "quiz";
   renderQuiz(false);
   window.scrollTo(0,0);
@@ -1680,7 +2772,7 @@ function timedFor(it){ return store.timed ? ({5:30, 6:40, 7:60}[it.part] || 0) :
 /* Target seconds per question, from the 75-minute reading split in the tips:
    Part 5 about 10 minutes for 30, Part 6 8 for 16, Part 7 55 for 54 (reading the passage included) */
 const PACE = {5:20, 6:30, 7:60};
-const MODE_OF = {2:"p2", 5:"p5", 6:"p6", 7:"p7"};
+const MODE_OF = {2:"p2", 3:"p3", 4:"p4", 5:"p5", 6:"p6", 7:"p7"};
 function dur(s){
   const m = Math.floor(s/60), r = s % 60;
   if (!m) return tx(`${s} 秒`, `${s}s`);
@@ -1708,14 +2800,10 @@ function runTimer(sec){
   tick = setInterval(upd, 250);
 }
 
-function select(i, why){
-  if (!quiz) return;
-  const it = quiz.items[quiz.idx];
-  if (quiz.answers[it.id]) return;
-  stopTimer();
-  const pick = (i === null || i < 0) ? null : i;
-  const ok = pick === it.a;
-  const secs = quiz.t0 ? Math.round((performance.now() - quiz.t0)/1000) : null;
+/* Keep one answer: this round, the totals per Part, and the 錯題本 */
+function record(it, pick, why, secs){
+  const ok = pick === it.a, p = it.passage;
+  if (p && !quiz.items.some(x => x.passage === p && quiz.answers[x.id])) store.seen[p.id] = (store.seen[p.id] || 0) + 1;
   quiz.answers[it.id] = {pick, ok, why, secs};
   store.answered++;
   const ps = store.parts[it.part] || (store.parts[it.part] = {n:0, c:0, ts:0, tn:0});
@@ -1725,6 +2813,13 @@ function select(i, why){
   if (PACE[it.part] && why !== "skip" && secs !== null && secs <= 300){ ps.ts += secs; ps.tn++; }
   if (ok){ store.correct++; store.wrong = store.wrong.filter(x => x !== it.id); }
   else if (!store.wrong.includes(it.id)) store.wrong.push(it.id);
+}
+function select(i, why){
+  if (!quiz) return;
+  const it = quiz.items[quiz.idx];
+  if (quiz.answers[it.id]) return;
+  stopTimer();
+  record(it, (i === null || i < 0) ? null : i, why, quiz.t0 ? Math.round((performance.now() - quiz.t0)/1000) : null);
   save();
   if (it.part === 2) quiz.showScript = true;
   renderQuiz(true);
@@ -1732,11 +2827,34 @@ function select(i, why){
   if (ex) ex.scrollIntoView({block:"nearest", behavior: reduceMotion ? "auto" : "smooth"});
 }
 
+/* Parts 3 and 4: choices stay open until the whole set is checked. The page is not redrawn while the audio plays */
+function pickSet(j, i){
+  const it = setOf(quiz.idx)[j];
+  if (!it || quiz.answers[it.id]) return;
+  quiz.picks[it.id] = i;
+  $app.querySelectorAll(`[data-act="pickset"][data-q="${j}"]`).forEach((b, k) => { b.classList.toggle("picked", k === i); b.setAttribute("aria-pressed", k === i); });
+  const g = document.getElementById("gradebtn");
+  if (g){ g.textContent = gradeLabel(); g.classList.remove("alt"); }
+}
+function gradeLabel(){
+  const xs = setOf(quiz.idx), left = xs.filter(x => quiz.picks[x.id] === undefined).length;
+  return left === xs.length ? tx("不會，看解答", "Show the answers") : left ? tx(`對答案（${left} 題沒選）`, `Check (${left} left)`) : tx("對答案", "Check answers");
+}
+function gradeSet(){
+  const xs = setOf(quiz.idx);
+  if (quiz.answers[xs[0].id]) return;
+  stopSpeech();
+  xs.forEach(x => { const p = quiz.picks[x.id]; record(x, p === undefined ? null : p, p === undefined ? "skip" : "pick", null); });
+  save();
+  renderQuiz(true);
+  const q = $app.querySelector(".sq");
+  if (q) q.scrollIntoView({block:"start", behavior: reduceMotion ? "auto" : "smooth"});
+}
 function next(){
   if (!quiz) return;
   stopSpeech(); stopTimer();
   const prev = quiz.items[quiz.idx];
-  quiz.idx++;
+  quiz.idx += isSet(prev) ? setOf(quiz.idx).length : 1;
   quiz.deadline = 0;
   quiz.t0 = 0;
   quiz.showScript = !tts.ok;
@@ -1783,7 +2901,7 @@ function examForm(){
    Ten answer-sheet bubbles per Part, one filled for every 10% correct. A Part counts once it has 3 answers;
    the weakest of those (lowest accuracy, then slowest against its target) is the one to practice next. */
 function partStats(){
-  const rows = [2, 5, 6, 7].map(p => {
+  const rows = [2, 3, 4, 5, 6, 7].map(p => {
     const s = store.parts[p] || {n:0, c:0, ts:0, tn:0};
     return {p, n:s.n, c:s.c, acc: s.n ? s.c / s.n : null, avg: s.tn ? Math.round(s.ts / s.tn) : null, target: PACE[p] || 0};
   });
@@ -1793,9 +2911,11 @@ function partStats(){
 }
 const PART_INFO = {
   2: () => [tx("聽力", "Listening"), tx("應答問題", "Question–Response"), tx("聽題目和 3 個回應，每回 10 題", "Hear a question and 3 responses, 10 per round")],
+  3: () => [tx("聽力", "Listening"), tx("簡短對話", "Conversations"), tx("一段對話 3 題，每回 3 段", "3 questions each, 3 conversations per round")],
+  4: () => [tx("聽力", "Listening"), tx("簡短獨白", "Talks"), tx("留言、廣播、會議等，每回 3 段", "Messages, announcements, meetings, 3 talks per round")],
   5: () => [tx("閱讀", "Reading"), tx("句子填空", "Incomplete Sentences"), tx("文法和字彙，每回 10 題", "Grammar and vocabulary, 10 per round")],
   6: () => [tx("閱讀", "Reading"), tx("段落填空", "Text Completion"), tx(`${P6.length} 篇 ${P6I.length} 題，含句子插入題`, `${P6.length} passages, ${P6I.length} questions, with sentence insertion`)],
-  7: () => [tx("閱讀", "Reading"), tx("閱讀理解", "Reading Comprehension"), tx(`簡訊、公告和 Email，${P7.length} 篇 ${P7I.length} 題`, `Texts, notices and e-mails, ${P7.length} passages, ${P7I.length} questions`)]
+  7: () => [tx("閱讀", "Reading"), tx("閱讀理解", "Reading Comprehension"), tx("單篇、雙篇和三篇，每回 3 組", "Single, double and triple passages, 3 sets per round")]
 };
 const pct100 = r => Math.round(r.acc * 100);
 function bubbles(pct){ const k = pct === null ? 0 : Math.round(pct / 10); return Array.from({length:10}, (_, i) => `<i${i < k ? ` class="on"` : ""}></i>`).join(""); }
@@ -1803,7 +2923,7 @@ function rowsHTML(st){
   return st.rows.map(r => {
     const [sec, name, desc] = PART_INFO[r.p]();
     const pct = r.acc === null ? null : pct100(r);
-    const pace = r.p === 2 ? tx("聽力不計時", "Listening is not timed")
+    const pace = !r.target ? tx("聽力不計時", "Listening is not timed")
       : r.avg !== null ? `<span${r.avg > r.target ? ` class="slow"` : ""}>${tx(`每題 ${r.avg} 秒`, `${r.avg}s each`)}</span>${tx(`，目標 ${r.target} 秒`, `, target ${r.target}s`)}`
       : tx(`目標每題 ${r.target} 秒`, `Target ${r.target}s per question`);
     return `<li><button class="prow${pct === null ? "" : " has"}${st.weak && st.weak.p === r.p ? " weak" : ""}" data-act="start" data-mode="${MODE_OF[r.p]}">
@@ -1817,7 +2937,7 @@ function rowsHTML(st){
   }).join("");
 }
 /* What to do next: the weakest Part once there is enough to compare, otherwise the mini mock.
-   The circles are that Part's accuracy, or the 17 questions about to be answered. */
+   The circles are that Part's accuracy, or the questions about to be answered. */
 function heroHTML(st){
   const mock = tx("做迷你模考", "Take the mini mock");
   const start = (mode, label, alt) => `<button class="btn${alt ? " alt" : ""}" data-act="start" data-mode="${mode}">${label}</button>`;
@@ -1828,7 +2948,7 @@ function heroHTML(st){
       <p>${tx(`${name}答對 ${pct100(r)}%，是目前最弱的一項${over > 0 ? `，平均每題也比目標慢 ${over} 秒` : ""}。`, `${name} is at ${pct100(r)}%, your weakest part right now${over > 0 ? `, and ${over}s per question over the target` : ""}.`)}</p>
       <div class="hbtns">${start(MODE_OF[r.p], tx(`開始練 PART ${r.p}`, `Start PART ${r.p}`))}${start("mock", mock, true)}</div></section>`;
   }
-  const n = 17, good = st.ready.length > 0;
+  const n = MOCK_N, good = st.ready.length > 0;
   return `<section class="hero"><h2>${good ? tx("做一回迷你模考", "Take a mini mock") : tx("先做一回迷你模考", "Start with a mini mock")}</h2>
       <div class="hbub" aria-hidden="true">${Array.from({length:n}, (_, i) => `<i>${i+1}</i>`).join("")}</div>
       <p>${good ? tx(`練過的 Part 都在 90% 以上，用這 ${n} 題維持手感。`, `Every part you've practiced is at 90% or above. These ${n} questions keep you sharp.`)
@@ -1857,6 +2977,7 @@ function renderHome(){
     ["id", tx("證件正本（以應試通知的規定為準）", "Original photo ID (as your test notice requires)")],
     ["pencil", tx("2B 鉛筆，多帶一支", "2B pencils, plus a spare")],
     ["eraser", tx("橡皮擦", "Eraser")],
+    ["outside", tx("手機、手錶等個人物品放試場外，不能帶進去（2026/9/20 起）", "Phone, watch and other personal items stay outside the test room (rule since Sept 20, 2026)")],
     ["place", tx("再看一次考場地址和報到時間", "Check the test center address and check-in time")],
     ["alarm", tx("設好兩個鬧鐘", "Set two alarms")],
     ["sleep", tx("早點睡", "Go to bed early")]
@@ -1922,30 +3043,35 @@ function promptHTML(it, rev){
   return esc(it.q);
 }
 
+/* One panel per text: Part 7 double and triple sets print two or three.
+   Part 7 labels say only what kind of text it is, as in the test; the topic would answer "What is the article about?" */
 function passageHTML(it){
-  const p = it.passage;
-  let body = p.body;
-  if (it.part === 6){
-    body = body.replace(/\{(\d)\}/g, (m, k) => {
-      k = +k;
-      const q = p.qs[k-1];
-      const a = quiz.answers[`${p.id}-${k}`];
-      if (a) return `<span class="pb done${q.insert ? " ins" : ""}">${esc(q.o[q.a])}</span>`;
-      return `<span class="pb${it.blank === k ? " cur" : ""}">[${k}]</span>`;
-    });
-  }
+  const p = it.passage, docs = p.docs || [p];
   const extra = it.part === 7 ? tx(` · 第 ${it.qi}/${p.qs.length} 題`, ` · Question ${it.qi} of ${p.qs.length}`) : "";
-  return `<details class="passage" open><summary>${esc(ptitle(p))}${extra}</summary><div class="ptext">${p.head ? `<div class="phead">${p.head}</div>` : ""}${body}</div></details>`;
+  return `<div class="pcol" data-p="${p.id}">${docs.map((d, k) => {
+    let body = d.body;
+    if (it.part === 6){
+      body = body.replace(/\{(\d)\}/g, (m, n) => {
+        const q = p.qs[n-1], a = quiz.answers[`${p.id}-${n}`];
+        if (a) return `<span class="pb done${q.insert ? " ins" : ""}">${esc(q.o[q.a])}</span>`;
+        return `<span class="pb${it.blank === +n ? " cur" : ""}">[${n}]</span>`;
+      });
+    }
+    const label = p.docs ? tx(`第 ${k+1} 篇 · ${d.t}`, `Text ${k+1} · ${d.t}`) + (k ? "" : extra) : esc(it.part === 7 ? ptitle(p).split(" · ")[0] : ptitle(p)) + extra;
+    return `<details class="passage" open><summary>${label}</summary><div class="ptext">${d.head ? `<div class="phead">${d.head}</div>` : ""}${body}</div></details>`;
+  }).join("")}</div>`;
 }
-
+function rateHTML(){
+  const r = store.rate === "slow" ? "slow" : "normal";
+  return `<div class="seg" role="group" aria-label="${tx("語速", "Speed")}">${[["normal", tx("正常", "Normal")], ["slow", tx("慢速", "Slow")]].map(([v, lab]) => `<button type="button" data-act="rate" data-v="${v}" aria-pressed="${r === v}">${lab}</button>`).join("")}</div>`;
+}
+function scriptBtn(){ return `<button class="btn-ghost" data-act="script">${quiz.showScript ? tx("隱藏文字稿", "Hide script") : tx("看文字稿", "Show script")}</button>`; }
 function audioHTML(it, rev){
   let h = `<div class="audio">`;
   if (tts.ok){
-    h += `<button class="play" data-act="play" id="playbtn">${ICON_PLAY} ${tx("播放題目", "Play")}</button>`;
-    const r = store.rate === "slow" ? "slow" : "normal";
-    h += `<div class="seg" role="group" aria-label="${tx("語速", "Speed")}">${[["normal", tx("正常", "Normal")], ["slow", tx("慢速", "Slow")]].map(([v, lab]) => `<button type="button" data-act="rate" data-v="${v}" aria-pressed="${r === v}">${lab}</button>`).join("")}</div>`;
+    h += `<button class="play${speaking ? " on" : ""}" data-act="play">${playLabel()}</button>${rateHTML()}`;
   }
-  if (!rev) h += `<button class="btn-ghost" data-act="script">${quiz.showScript ? tx("隱藏文字稿", "Hide script") : tx("看文字稿", "Show script")}</button>`;
+  if (!rev) h += scriptBtn();
   h += `</div>`;
   if (!tts.ok) h += `<p class="note">${tx("這個瀏覽器不支援語音朗讀，先用文字稿練習題型。", "This browser can't read text aloud, so practice with the script for now.")}</p>`;
   if (quiz.showScript || rev) h += `<div class="transcript"><b>Q:</b> ${esc(it.q)}</div>`;
@@ -1980,14 +3106,40 @@ function paceHTML(it){
 
 function explainHTML(it, ans){
   const verdict = ans.why === "time" ? tx("時間到", "Time's up") : ans.why === "skip" ? tx("已略過", "Skipped") : ans.ok ? tx("✓ 答對了", "✓ Correct") : tx("✗ 答錯了", "✗ Incorrect");
-  return `<div class="explain" id="explain">
+  return `<div class="explain"${isSet(it) ? "" : ` id="explain"`}>
     <div class="verdict ${ans.ok ? "ok" : "ng"}">${verdict}<span class="ans">${tx("正解", "Answer")} (${L[it.a]})</span>${paceHTML(it)}</div>
     <p lang="zh-Hant">${it.ex}</p>
     ${it.zh ? `<p class="zh">${tx("中譯：", "Translation: ")}<span lang="zh-Hant">${it.zh}</span></p>` : ""}
   </div>`;
 }
 
+/* The row of numbered circles; `count` questions are on the page now */
+function progHTML(count){
+  const from = quiz.idx, to = from + count;
+  return `<div class="prog"><div class="strip" role="list" aria-label="${tx("作答進度", "Progress")}">` + quiz.items.map((x,i) => {
+    const a = quiz.answers[x.id], now = i >= from && i < to;
+    const cls = a ? (a.ok ? "ok" : "ng") : (now ? "cur" : "");
+    const lab = tx(`第 ${i+1} 題`, `Question ${i+1}`) + (a ? (a.ok ? tx("，答對", ", correct") : tx("，答錯", ", incorrect")) : (now ? tx("，作答中", ", current") : ""));
+    return `<i role="listitem" class="${cls}" aria-label="${lab}">${a ? (a.ok ? "✓" : "✗") : i+1}</i>`;
+  }).join("") + `</div><span class="qcount"><span class="tl" id="tleft"></span>${from+1}${count > 1 ? "–" + to : ""}/${quiz.items.length}</span></div>`;
+}
+/* Before checking, options are buttons (`act` is their action, `pick` the open choice); afterwards plain text, so their words can be looked up */
+function optsHTML(it, ans, {anim, showText = true, act = `data-act="pick"`, pick} = {}){
+  return `<div class="opts">` + it.o.map((o,i) => {
+    const picked = ans ? ans.pick === i : pick === i;
+    const right = !!ans && i === it.a;
+    const wrong = !!ans && picked && !right;
+    const cls = ["opt", picked ? "picked" : "", picked && anim ? "anim" : "", right ? "right" : "", wrong ? "wrong" : ""].filter(Boolean).join(" ");
+    const text = showText ? esc(o) : `<span class="hid">${tx("選項", "Option")} ${L[i]}</span>`;
+    const mk = right ? tx("✓ 正解", "✓ Answer") : wrong ? tx("✗ 你的答案", "✗ Your answer") : "";
+    if (ans) return `<div class="${cls}"><span class="bub">${L[i]}</span><span class="otext">${text}</span><span class="mk">${mk}</span></div>`;
+    return `<button class="${cls}" ${act} data-i="${i}"${isSet(it) ? ` aria-pressed="${picked}"` : ""} aria-label="${tx("選項", "Option")} ${L[i]}${showText ? tx("：", ": ") + esc(o) : ""}"><span class="bub" aria-hidden="true">${L[i]}</span><span class="otext">${text}</span><span class="mk"></span></button>`;
+  }).join("") + `</div>`;
+}
+const wordHint = () => `<span class="qhint">${tx("點英文單字看中文", "Tap a word for its Chinese meaning")}</span>`;
+
 function renderQuiz(anim){
+  if (isSet(quiz.items[quiz.idx])) return renderSet(anim);
   const it = quiz.items[quiz.idx];
   const ans = quiz.answers[it.id];
   const rev = !!ans;
@@ -1995,31 +3147,17 @@ function renderQuiz(anim){
   const showText = it.part !== 2 || rev || quiz.showScript;
   if (!rev && !quiz.t0) quiz.t0 = performance.now();
   closeWord();
+  // Desktop: the texts scroll in their own column; keep the place while the same texts stay on screen
+  const old = $app.querySelector(".pcol"), y = old && it.passage && old.dataset.p === it.passage.id ? old.scrollTop : 0;
   $app.dataset.view = it.passage ? "quiz-p" : "quiz";
-  let h = topHTML(backHTML(titleOf(quiz.mode)));
-  h += `<div class="prog"><div class="strip" role="list" aria-label="${tx("作答進度", "Progress")}">` + quiz.items.map((x,i) => {
-    const a = quiz.answers[x.id];
-    const cls = a ? (a.ok ? "ok" : "ng") : (i === quiz.idx ? "cur" : "");
-    const lab = tx(`第 ${i+1} 題`, `Question ${i+1}`) + (a ? (a.ok ? tx("，答對", ", correct") : tx("，答錯", ", incorrect")) : (i === quiz.idx ? tx("，作答中", ", current") : ""));
-    return `<i role="listitem" class="${cls}" aria-label="${lab}">${a ? (a.ok ? "✓" : "✗") : i+1}</i>`;
-  }).join("") + `</div><span class="qcount"><span class="tl" id="tleft"></span>${quiz.idx+1}/${quiz.items.length}</span></div>`;
+  let h = topHTML(backHTML(titleOf(quiz.mode))) + progHTML(1);
   if (secs && !rev) h += `<div class="timer" aria-hidden="true"><i id="tbar"></i></div>`;
   h += `<article class="sheet qcard${it.passage ? " has-p" : ""}">`;
   if (it.part === 6 || it.part === 7) h += passageHTML(it);
-  h += `<div class="qbody"><div class="qnum"><span>No. ${quiz.idx+1}</span><span class="ptag">PART ${it.part}</span>${showText ? `<span class="qhint">${tx("點英文單字看中文", "Tap a word for its Chinese meaning")}</span>` : ""}</div>`;
+  h += `<div class="qbody"><div class="qnum"><span>No. ${quiz.idx+1}</span><span class="ptag">PART ${it.part}</span>${showText ? wordHint() : ""}</div>`;
   if (it.part === 2) h += audioHTML(it, rev);
   h += `<p class="prompt">${promptHTML(it, rev)}</p>`;
-  h += `<div class="opts">` + it.o.map((o,i) => {
-    const picked = rev && ans.pick === i;
-    const right = rev && i === it.a;
-    const wrong = picked && !right;
-    const cls = ["opt", picked ? "picked" : "", picked && anim ? "anim" : "", right ? "right" : "", wrong ? "wrong" : ""].filter(Boolean).join(" ");
-    const text = showText ? esc(o) : `<span class="hid">${tx("選項", "Option")} ${L[i]}</span>`;
-    const mk = right ? tx("✓ 正解", "✓ Answer") : wrong ? tx("✗ 你的答案", "✗ Your answer") : "";
-    // After answering, options become plain text so their words can be looked up
-    if (rev) return `<div class="${cls}"><span class="bub">${L[i]}</span><span class="otext">${text}</span><span class="mk">${mk}</span></div>`;
-    return `<button class="${cls}" data-act="pick" data-i="${i}" aria-label="${tx("選項", "Option")} ${L[i]}${showText ? tx("：", ": ") + esc(o) : ""}"><span class="bub" aria-hidden="true">${L[i]}</span><span class="otext">${text}</span><span class="mk"></span></button>`;
-  }).join("") + `</div>`;
+  h += optsHTML(it, ans, {anim, showText});
   if (rev) h += explainHTML(it, ans);
   h += `</div></article>`;
   h += `<div class="qnav">` + (rev
@@ -2029,10 +3167,68 @@ function renderQuiz(anim){
     ? tx(`按 <kbd>Enter</kbd> 或 <kbd>→</kbd> 到下一題`, `Press <kbd>Enter</kbd> or <kbd>→</kbd> for the next question`)
     : tx(`按 <kbd>A</kbd>–<kbd>${L[it.o.length-1]}</kbd> 或 <kbd>1</kbd>–<kbd>${it.o.length}</kbd> 作答`, `Press <kbd>A</kbd>–<kbd>${L[it.o.length-1]}</kbd> or <kbd>1</kbd>–<kbd>${it.o.length}</kbd> to answer`)}</p>`;
   $app.innerHTML = h;
+  if (y) $app.querySelector(".pcol").scrollTop = y;
   wordify($app.querySelectorAll(".prompt, .ptext, .transcript, div.opt .otext"));
   if (secs && !rev) runTimer(secs);
 }
 
+/* ---------------- Render: Parts 3 and 4 ----------------
+   As in the test book, the questions are all in view and the conversation is not. Checking the set shows the
+   explanations, then the script with its translation and the sentences that hold the answers.
+   Phone: audio, questions, script (opened before checking, the script sits right under the audio).
+   Desktop: audio and script on the left, questions on the right. */
+function speakerName(w){
+  const n = w[1] || "";
+  return w[0] === "W" ? tx("女", "W") + n : tx("男", "M") + n;
+}
+function listenHTML(p, rev, n){
+  let h = `<div class="lis"><p class="dir" lang="en">${n > 1 ? `Questions ${quiz.idx+1}–${quiz.idx+n} refer` : `Question ${quiz.idx+1} refers`} to the following ${p.kind}.</p>`;
+  if (!rev) h += `<p class="how">${!tts.ok ? tx("這個瀏覽器不支援語音朗讀，先用文字稿練習題型。", "This browser can't read text aloud, so practice with the script for now.")
+    : tx("先看完題目再播放，正式考試只播一次。", "Read the questions first, then press play. In the test you hear it only once.")}</p>`;
+  h += `<div class="audio">`;
+  if (tts.ok) h += `<button class="play${speaking ? " on" : ""}" data-act="play">${playLabel()}</button>${rateHTML()}`;
+  if (!rev) h += scriptBtn();
+  h += `</div>`;
+  if (tts.ok) h += `<i class="heard" id="spoken" aria-hidden="true" style="width:${spoken * 100}%"></i>`;
+  if (p.gfx) h += `<div class="gfx"><b>${esc(p.gfx.t)}</b><table class="tbl">${p.gfx.rows.map((r, i) => `<tr>${r.map(c => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</table></div>`;
+  return h + `</div>`;
+}
+function scriptHTML(p, rev, xs){
+  const many = Object.keys(p.cast).length > 1;
+  return `<section class="script"><h2>${rev ? esc(ptitle(p)) : tx("文字稿", "Script")}</h2>
+    ${rev ? `<p class="note">${tx("標色的句子是答案出處，數字是題號。", "Marked sentences hold the answers; the numbers are the questions.")}</p>` : ""}
+    ${p.lines.map(([w, en, zh], i) => {
+      const text = sentences(en).map(s => {
+        const nos = rev ? xs.map((x, k) => x.ref && s.includes(x.ref) ? quiz.idx + 1 + k : 0).filter(Boolean) : [];
+        return nos.length ? `<mark class="ev" data-n="${nos.join("・")}">${esc(s)}</mark>` : esc(s);
+      }).join(" ");
+      return `<div class="sl">${many ? `<span class="sl-who">${speakerName(w)}</span>` : ""}<div class="sl-txt"><p lang="en" class="sl-en">${text}</p>${rev ? `<p lang="zh-Hant" class="sl-zh">${esc(zh)}</p>` : ""}</div>${rev && tts.ok ? `<button class="sl-say" data-act="line" data-i="${i}" aria-label="${tx(`聽第 ${i+1} 句`, `Listen to line ${i+1}`)}">${ICON_SPEAK}</button>` : ""}</div>`;
+    }).join("")}</section>`;
+}
+function renderSet(anim){
+  const xs = setOf(quiz.idx), n = xs.length, p = xs[0].passage;
+  const rev = !!quiz.answers[xs[0].id];
+  const last = quiz.idx + n >= quiz.items.length, script = rev || quiz.showScript;
+  closeWord();
+  $app.dataset.view = "quiz-p";
+  let h = topHTML(backHTML(titleOf(quiz.mode))) + progHTML(n);
+  h += `<article class="sheet qcard has-p set${script ? " scripted" : ""}${rev ? " done" : ""}"><div class="lcol">${listenHTML(p, rev, n)}${script ? scriptHTML(p, rev, xs) : ""}</div><div class="qbody">`;
+  h += xs.map((it, j) => {
+    const ans = quiz.answers[it.id];
+    return `<section class="sq"><div class="qnum"><span>No. ${quiz.idx+1+j}</span><span class="ptag">PART ${it.part}</span>${j ? "" : wordHint()}</div>
+      <p class="prompt" lang="en">${esc(it.q)}</p>${optsHTML(it, ans, {anim, act:`data-act="pickset" data-q="${j}"`, pick:quiz.picks[it.id]})}${ans ? explainHTML(it, ans) : ""}</section>`;
+  }).join("");
+  h += `</div></article><div class="qnav">`;
+  if (tts.ok) h += `<button class="btn alt navplay" data-act="play">${playLabel()}</button>`;
+  h += rev
+    ? `<button class="btn" data-act="next" id="nextbtn">${last ? tx("看成績 →", "See results →") : isSet(quiz.items[quiz.idx + n]) ? tx("下一段 →", "Next →") : tx("下一題 →", "Next →")}</button>`
+    : `<button class="btn${xs.some(x => quiz.picks[x.id] !== undefined) ? "" : " alt"}" data-act="grade" id="gradebtn">${gradeLabel()}</button>`;
+  h += `</div><p class="kbd">${rev
+    ? tx(`按 <kbd>P</kbd> 再聽一次，<kbd>Enter</kbd> 或 <kbd>→</kbd> 繼續`, `<kbd>P</kbd> plays it again, <kbd>Enter</kbd> or <kbd>→</kbd> goes on`)
+    : tx(`按 <kbd>P</kbd> 播放，<kbd>A</kbd>–<kbd>D</kbd> 依序作答，<kbd>Enter</kbd> 對答案`, `<kbd>P</kbd> plays, <kbd>A</kbd>–<kbd>D</kbd> answers in order, <kbd>Enter</kbd> checks`)}</p>`;
+  $app.innerHTML = h;
+  wordify($app.querySelectorAll(".prompt, .sl-en, .gfx, div.opt .otext"));
+}
 /* ---------------- Render: result ---------------- */
 function snippet(it){
   if (it.part === 5) return esc(it.q.replace(/-{3,}/, "_____"));
@@ -2169,8 +3365,11 @@ $app.addEventListener("click", e => {
     case "home": goHome(); break;
     case "pick": select(+t.dataset.i, "pick"); break;
     case "skip": select(null, "skip"); break;
+    case "pickset": pickSet(+t.dataset.q, +t.dataset.i); break;
+    case "grade": gradeSet(); break;
     case "next": next(); break;
-    case "play": if (quiz) playItem(quiz.items[quiz.idx]); break;
+    case "play": if (quiz) togglePlay(); break;
+    case "line": playLine(+t.dataset.i); break;
     case "script": quiz.showScript = !quiz.showScript; renderQuiz(false); break;
     case "again-quiz": startQuiz(quiz.mode); break;
     case "retry": startQuiz("retry", quiz.items.filter(x => !isRight(x))); break;
@@ -2241,6 +3440,19 @@ document.addEventListener("keydown", e => {
     const it = quiz.items[quiz.idx];
     const k = e.key.toLowerCase();
     const map = {a:0,b:1,c:2,d:3,"1":0,"2":1,"3":2,"4":3};
+    if (isSet(it)){
+      // A–D answer the first question that is still open; Enter on a focused button keeps its own meaning
+      if (k === "p" && tts.ok){ e.preventDefault(); togglePlay(); }
+      else if (k in map && !quiz.answers[it.id]){
+        const j = setOf(quiz.idx).findIndex(x => quiz.picks[x.id] === undefined);
+        if (j >= 0){ e.preventDefault(); pickSet(j, map[k]); }
+      }
+      else if ((e.key === "Enter" || e.key === "ArrowRight") && !(ae && /^(?:BUTTON|SUMMARY|A)$/.test(ae.tagName))){
+        if (quiz.answers[it.id]){ e.preventDefault(); next(); }
+        else if (e.key === "Enter"){ e.preventDefault(); gradeSet(); }
+      }
+      return;
+    }
     if (k in map && map[k] < it.o.length && !quiz.answers[it.id]){ e.preventDefault(); select(map[k], "pick"); }
     else if ((e.key === "Enter" || e.key === "ArrowRight") && quiz.answers[it.id]){
       if (ae && ae.tagName === "SUMMARY") return;
